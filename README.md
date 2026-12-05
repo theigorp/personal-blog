@@ -27,13 +27,13 @@ src/
 ├── lib/
 │   ├── posts.ts         # Sorting and date helpers for posts
 │   └── site.ts          # Site identity: name, role, social links
-└── pages/               # Routes: /, /articles, /articles/[slug]
+└── pages/               # Routes: /, /articles, /articles/[slug], 404
 public/                  # Static files served as-is (favicon, robots.txt)
 ```
 
 ## Adding a post
 
-Create a markdown file in `src/content/posts/`. The filename becomes the URL: `my-post.md` is served at `/articles/my-post`.
+Create a markdown file in `src/content/posts/`. The filename becomes the URL exactly as written: `my-post.md` is served at `/articles/my-post`. Use lowercase words separated by hyphens. A `slug:` field in the front matter is ignored.
 
 Every post needs this front matter:
 
