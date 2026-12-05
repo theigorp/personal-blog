@@ -1,6 +1,7 @@
 ## Project rules
 
-- Articles are markdown files with front matter in `src/content/posts/`, loaded at build time by `src/lib/posts.ts` via `import.meta.glob` — no database, because the owner sends posts via chat and they are added as files.
+- Static Astro site (no adapter, no UI framework yet). Use npm only.
+- Articles are markdown files with front matter in `src/content/posts/`, loaded at build time by the `posts` content collection in `src/content.config.ts`, which validates the front matter — no database, because the owner sends posts via chat and they are added as files.
 - Site identity (name, role, social links) lives in `src/lib/site.ts` so header, footer, and pages stay in sync.
 
 ## Agent skills
