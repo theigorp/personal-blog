@@ -1,0 +1,22 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { formatDate, getArticles } from "../../lib/articles";
+
+const articles = await getArticles();
+---
+
+<BaseLayout title="Writing">
+  <h1>Writing</h1>
+  {articles.length === 0 && <p>Nothing published yet.</p>}
+  <ul>
+    {
+      articles.map((article) => (
+        <li>
+          <a href={article.url}>{article.title}</a>
+          <time datetime={article.date.toISOString()}>{formatDate(article.date)}</time>
+          <p>{article.excerpt}</p>
+        </li>
+      ))
+    }
+  </ul>
+</BaseLayout>

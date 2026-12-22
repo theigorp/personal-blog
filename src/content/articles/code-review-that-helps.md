@@ -3,6 +3,7 @@ title: Code reviews that actually help
 date: 2026-07-02
 excerpt: A few habits that turned code review on my teams from a bottleneck into one of the best places to learn.
 tags: [Engineering, Teams]
+draft: true
 ---
 
 Code review can be the most valuable hour of a team's day or the most frustrating. The difference is rarely the tooling — it's a handful of habits.

@@ -3,6 +3,7 @@ title: Multi-tenancy in Postgres without losing your mind
 date: 2026-10-28
 excerpt: Shared tables, a tenant_id column, and row-level security get you surprisingly far. Here's the setup I reach for first and when I'd outgrow it.
 tags: [SaaS, PostgreSQL, Architecture]
+draft: true
 ---
 
 Every SaaS product eventually has to answer one question: **how do we keep one customer's data away from another's?** There are three common answers — a database per tenant, a schema per tenant, or shared tables with a `tenant_id` column. For most early-stage products I default to the last one.
