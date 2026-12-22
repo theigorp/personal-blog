@@ -10,7 +10,7 @@ export default defineConfig({
   testDir: "./tests/browser",
   forbidOnly: !!process.env.CI,
   projects: [
-    { name: "built", testMatch: ["built.spec.ts", "server-error.spec.ts"], use: { ...devices["Desktop Chrome"], baseURL: builtSite } },
+    { name: "built", testIgnore: "dev.spec.ts", use: { ...devices["Desktop Chrome"], baseURL: builtSite } },
     { name: "dev", testMatch: "dev.spec.ts", use: { ...devices["Desktop Chrome"], baseURL: devSite } },
   ],
   webServer: [
