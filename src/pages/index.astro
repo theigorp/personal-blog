@@ -1,25 +1,26 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { formatDate, getRecentArticles } from "../lib/articles";
 import { site } from "../lib/site";
-import { formatDate, getSortedPosts } from "../lib/posts";
 
-const latest = (await getSortedPosts()).slice(0, 3);
+const recent = await getRecentArticles(3);
 ---
 
 <BaseLayout>
   <h1>{site.name}</h1>
   <p>{site.role}</p>
 
-  <h2>Latest articles</h2>
+  <h2>Recent writing</h2>
+  {recent.length === 0 && <p>Nothing published yet.</p>}
   <ul>
     {
-      latest.map((post) => (
+      recent.map((article) => (
         <li>
-          <a href={`/articles/${post.id}`}>{post.data.title}</a>
-          <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+          <a href={article.url}>{article.title}</a>
+          <time datetime={article.date.toISOString()}>{formatDate(article.date)}</time>
         </li>
       ))
     }
   </ul>
-  <a href="/articles">All articles</a>
+  <a href="/writing/">All writing</a>
 </BaseLayout>

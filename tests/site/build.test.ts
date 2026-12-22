@@ -1,0 +1,76 @@
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { createSite, type TestSite } from "./build-site";
+
+const valid = { title: "Broken", date: "2026-01-01", excerpt: "An excerpt.", tags: "[Personal]" };
+const markdown = (fields: Record<string, string>) =>
+  `---\n${Object.entries(fields).map(([key, value]) => `${key}: ${value}`).join("\n")}\n---\n\nBody.\n`;
+
+describe.concurrent("a production build with published Articles and a draft", () => {
+  let site: TestSite;
+  beforeAll(async () => {
+    site = await createSite({ articles: "fixtures" });
+    await site.build();
+  });
+  afterAll(() => site?.remove());
+
+  it("serves the Writing index and one page per published Article under /writing", async () => {
+    const files = await site.files();
+    expect(files.filter((file) => file.startsWith("writing"))).toEqual([
+      "writing/index.html",
+      "writing/new-year.html",
+      "writing/old-times.html",
+      "writing/spring.html",
+    ]);
+    expect(files.filter((file) => file.startsWith("articles"))).toEqual([]);
+  });
+
+  it("links every published Article from the Writing index, newest first", async () => {
+    const html = await site.read("writing/index.html");
+    expect([...html.matchAll(/href="(\/writing\/[^"]+)"/g)].map((match) => match[1])).toEqual([
+      "/writing/spring",
+      "/writing/new-year",
+      "/writing/old-times",
+    ]);
+  });
+
+  it("renders the Article's title and body", async () => {
+    const html = await site.read("writing/spring.html");
+    expect(html).toMatch(/<h1[^>]*>Spring<\/h1>/);
+    expect(html).toContain("FIXTUREWORD");
+  });
+
+  it("leaves the draft out of every file", async () => {
+    for (const file of await site.files()) {
+      expect(await site.read(file), file).not.toMatch(/unfinished|Not ready yet|Secret/i);
+    }
+  });
+});
+
+describe.concurrent("a production build with no published Articles", () => {
+  it("succeeds, with an empty Writing index", async () => {
+    const site = await createSite({ articles: "none", extra: { "wip.md": markdown({ ...valid, draft: "true" }) } });
+    try {
+      await site.build();
+      expect((await site.files()).filter((file) => file.startsWith("writing"))).toEqual(["writing/index.html"]);
+      expect(await site.read("writing/index.html")).toContain("Nothing published yet.");
+    } finally {
+      await site.remove();
+    }
+  });
+});
+
+describe.concurrent("invalid front matter", () => {
+  it.each([
+    ["a missing excerpt", { title: valid.title, date: valid.date, tags: valid.tags }, "excerpt"],
+    ["an invalid date", { ...valid, date: "someday" }, "date"],
+    ["a draft value that is not true or false", { ...valid, draft: "maybe" }, "draft"],
+    ["a misspelled field", { ...valid, drfat: "true" }, "drfat"],
+  ])("fails the build: %s", async (_, fields, message) => {
+    const site = await createSite({ articles: "fixtures", extra: { "broken.md": markdown(fields) } });
+    try {
+      await expect(site.build()).rejects.toThrow(new RegExp(`broken[\\s\\S]*${message}`));
+    } finally {
+      await site.remove();
+    }
+  });
+});

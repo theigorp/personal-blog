@@ -3,6 +3,7 @@ title: The case for a boring tech stack
 date: 2026-09-14
 excerpt: Innovation tokens are real, and most SaaS products should spend them on the product — not the infrastructure.
 tags: [Engineering, SaaS]
+draft: true
 ---
 
 There's a well-known idea that every team gets a small number of **innovation tokens**. Each new, unproven technology you adopt spends one. Spend them all on infrastructure and there are none left for the thing customers actually pay for.
