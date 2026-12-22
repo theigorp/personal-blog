@@ -1,4 +1,4 @@
-import { execFile } from "node:child_process";
+import { execFile, type ExecFileException } from "node:child_process";
 import { cp, mkdir, mkdtemp, readdir, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -54,8 +54,8 @@ export async function createSite({
           env: { ...env, ASTRO_TELEMETRY_DISABLED: "1" },
         });
       } catch (error) {
-        const { stdout, stderr } = error as { stdout: string; stderr: string };
-        throw new Error(`Build failed:\n${stdout}\n${stderr}`);
+        const { code, signal, stdout, stderr } = error as ExecFileException;
+        throw new Error(`Build failed (${signal ?? `exit code ${code}`}):\n${stdout}\n${stderr}`);
       }
     },
     async files() {

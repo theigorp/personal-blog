@@ -41,6 +41,7 @@ describe.concurrent("a production build with published Articles and a draft", ()
 
   it("leaves the draft out of every file", async () => {
     for (const file of await site.files()) {
+      expect(file).not.toContain("draft-only");
       expect(await site.read(file), file).not.toMatch(/unfinished|Not ready yet|Secret/i);
     }
   });
@@ -63,6 +64,9 @@ describe.concurrent("invalid front matter", () => {
   it.each([
     ["a missing excerpt", { title: valid.title, date: valid.date, tags: valid.tags }, "excerpt"],
     ["an invalid date", { ...valid, date: "someday" }, "date"],
+    ["a blank date", { ...valid, date: "" }, "date"],
+    ["a date that is only a year", { ...valid, date: "2026" }, "date"],
+    ["a blank updated date", { ...valid, updated: "" }, "updated"],
     ["a draft value that is not true or false", { ...valid, draft: "maybe" }, "draft"],
     ["a misspelled field", { ...valid, drfat: "true" }, "drfat"],
   ])("fails the build: %s", async (_, fields, message) => {

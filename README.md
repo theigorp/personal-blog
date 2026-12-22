@@ -53,13 +53,13 @@ draft: true
 The body, in markdown.
 ```
 
-`updated` and `draft` are optional. An Article with `draft: true` shows up in `npm run dev` but is left out of `npm run build`.
+Write dates as `YYYY-MM-DD`, without quotes. `updated` and `draft` are optional. An Article with `draft: true` shows up in `npm run dev` but is left out of `npm run build`.
 
 The build fails if a required field is missing, a value has the wrong type, or a field isn't one of these. Articles are listed newest first by `date`.
 
 ## Deployment
 
-`npm run build` produces a fully static site in `dist/`. You can deploy it to any static host, for example Cloudflare Pages, Netlify, Vercel or GitHub Pages.
+`npm run build` produces a fully static site in `dist/`. It will be hosted on Cloudflare Workers; see [ADR 0001](docs/adr/0001-static-site-with-edge-api-on-workers.md).
 
 ## License
 

@@ -7,3 +7,5 @@ draft: true
 ---
 
 Not ready yet.
+
+![A picture only the draft uses](./draft-only.png)
