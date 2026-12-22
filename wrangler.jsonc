@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "personal-blog",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Every other path is served as a static file, without running the Worker.
+    "run_worker_first": ["/api/*"]
+  }
+}
