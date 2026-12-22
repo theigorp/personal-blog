@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Not found — Igor Pavkovic</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..700&amp;family=Schibsted+Grotesk:ital,wght@0,400..700;1,400..700&amp;family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Hanken+Grotesk:wght@400..700&amp;family=Nanum+Pen+Script&amp;family=JetBrains+Mono:wght@400&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+a:hover{color:inherit}
+.nav a{border-bottom:1px solid transparent;transition:border-color 200ms}
+.nav a:hover{border-color:currentColor}
+.lamp{position:relative;background:none;border:0;padding:0;width:44px;height:84px;color:inherit;cursor:grab;touch-action:none;display:flex;justify-content:center}
+.lamp.dragging{cursor:grabbing}
+.lamp:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.lamp:hover:not(.dragging) .tease,.lamp:focus-visible .tease{animation:tease 1.6s ease-in-out infinite}
+@keyframes tease{0%,50%,100%{transform:translateY(0)}8%{transform:translateY(10px)}15%{transform:translateY(-2px)}22%{transform:translateY(6px)}29%{transform:translateY(0)}}
+.lamp .hint{position:absolute;right:40px;top:52px;white-space:nowrap;font-family:'Nanum Pen Script',cursive;font-size:22px;color:var(--muted);opacity:0;transform:translateX(6px);transition:all 300ms ease;pointer-events:none}
+.lamp:hover .hint,.lamp:focus-visible .hint,.lights-off .lamp .hint{opacity:1;transform:none}
+.lights-off .lamp{color:#C9A65A}
+.lights-off .lamp .hint{color:#F0C448;font-size:26px;top:88px;right:12px}
+.reveal{animation:reveal 700ms cubic-bezier(.2,.7,.2,1) both}
+@keyframes reveal{from{opacity:0;transform:translateY(12px)}}
+.flash{position:absolute;inset:0;pointer-events:none;background:radial-gradient(900px 700px at calc(50% + 480px) 0,rgba(255,214,140,.55),rgba(255,214,140,0) 70%);animation:flash 1.2s ease-out both}
+@keyframes flash{from{opacity:1}to{opacity:0}}
+.glow{position:absolute;left:50%;top:62px;width:96px;height:96px;transform:translate(-50%,-50%);pointer-events:none;background:radial-gradient(closest-side,rgba(240,196,72,.28),rgba(240,196,72,0));animation:breathe 2.6s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.4}}
+@media (prefers-reduced-motion:reduce){.reveal,.flash,.glow{animation:none}}
+.row .t{background-image:linear-gradient(var(--mark),var(--mark));background-repeat:no-repeat;background-size:0% 38%;background-position:0 90%;transition:background-size 380ms cubic-bezier(.6,.1,.2,1)}
+.row:hover .t,.row:focus-visible .t{background-size:100% 38%}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out 220ms ease both}
+::view-transition-new(root){animation:vt-in 380ms 80ms cubic-bezier(.2,.7,.2,1) both}
+::view-transition-group(post-title){animation-duration:520ms;animation-timing-function:cubic-bezier(.3,.9,.25,1)}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+</style>
+</helmet>
+<div style="{{rootStyle}}">
+<div class="{{shellCls}}" style="position: relative; min-height: 100vh; background: var(--paper); color: var(--ink); font-family: var(--sans); transition: background 500ms ease, color 500ms ease; overflow: hidden">
+
+<sc-if value="{{flash}}" hint-placeholder-val="{{ false }}"><div class="flash" aria-hidden="true"></div></sc-if>
+<header style="position: relative; max-width: 1040px; margin: 0 auto; padding: 0 40px; display: flex; align-items: flex-start; justify-content: space-between; gap: 24px">
+<a href="Main.dc.html" style="padding-top: 30px; font-family: var(--serif); font-size: 20px; font-weight: 600; letter-spacing: -0.01em">Igor Pavkovic</a>
+<nav class="nav" aria-label="Main" style="display: flex; align-items: flex-start; gap: 28px; font-size: 15px">
+<a href="Articles.dc.html" style="margin-top: 33px">Writing</a>
+<sc-if value="{{showProjects}}" hint-placeholder-val="{{ true }}">
+<a href="Projects.dc.html" style="margin-top: 33px">Projects</a>
+</sc-if>
+<a href="About.dc.html" style="margin-top: 33px">About</a>
+<button type="button" class="{{lampClass}}" aria-label="Lamp cord. Pull down, or press the down arrow, to switch the lights" onPointerDown="{{lamp.down}}" onPointerMove="{{lamp.move}}" onPointerUp="{{lamp.up}}" onPointerCancel="{{lamp.up}}" onKeyDown="{{lamp.key}}">
+<sc-if value="{{off}}" hint-placeholder-val="{{ true }}"><span class="glow" aria-hidden="true"></span></sc-if>
+<span class="hint" aria-hidden="true">{{hint}}</span>
+<span class="tease" style="display: block">
+<span style="{{cordStyle}}">
+<svg width="16" height="72" viewBox="0 0 16 72" aria-hidden="true" style="overflow: visible; display: block"><line x1="8" y1="-120" x2="8" y2="58" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2.5"></line><path d="M4.5 58 h7 l-1 9 a2.5 2.5 0 0 1 -5 0 z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path></svg>
+</span>
+</span>
+</button>
+</nav>
+</header>
+
+<main style="position: relative; max-width: 680px; margin: 0 auto; padding: 120px 24px 140px">
+<sc-if value="{{off}}" hint-placeholder-val="{{ true }}">
+<div style="color: #8C8273">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: .1em; color: #4A433A">404</p>
+<h1 style="margin: 14px 0 0; font-family: var(--serif); font-size: 44px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; color: #5E564B">It’s dark in here.</h1>
+</div>
+</sc-if>
+<sc-if value="{{on}}" hint-placeholder-val="{{ false }}">
+<div class="reveal">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: .1em; color: var(--muted)">404</p>
+<h1 style="margin: 14px 0 0; font-family: var(--serif); font-size: 44px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em">Well, that’s awkward.</h1>
+<p style="margin: 18px 0 0; font-family: var(--serif); font-size: 20px; line-height: 1.6; color: var(--muted)">Lights are on and there’s still nothing here. The page moved, or I never wrote it. Maybe one of these?</p>
+<div style="margin-top: 36px; border-top: 1px solid var(--rule)">
+<sc-for list="{{posts}}" as="p" hint-placeholder-count="3">
+<a class="row" href="Article.dc.html" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; padding: 18px 0; border-bottom: 1px solid var(--rule)">
+<span class="t" style="font-family: var(--serif); font-size: 20px; line-height: 1.35">{{p.title}}</span>
+<span style="font-size: 14px; color: var(--muted); white-space: nowrap">{{p.date}}</span>
+</a>
+</sc-for>
+</div>
+<p style="margin: 28px 0 0; display: flex; gap: 24px; font-size: 15px"><a href="Main.dc.html" style="text-decoration: underline; text-underline-offset: 3px">← Back home</a><a href="Articles.dc.html" style="text-decoration: underline; text-underline-offset: 3px">All writing</a></p>
+</div>
+</sc-if>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"fonts":{"editor":"enum","options":["Literata + Schibsted","Schibsted only","Caslon + Hanken"],"default":"Literata + Schibsted"},"accent":{"editor":"color","default":"#2E4A7D","options":["#2E4A7D","#8A3B2E","#3F5B3A","#5B3F6E"]},"projectsPage":{"editor":"boolean","default":true,"section":"Experiments"},"$preview":{"width":1280,"height":1000}}'>
+const FONTS = {
+  'Literata + Schibsted': { serif: "'Literata', Georgia, serif", sans: "'Schibsted Grotesk', system-ui, sans-serif" },
+  'Schibsted only': { serif: "'Schibsted Grotesk', system-ui, sans-serif", sans: "'Schibsted Grotesk', system-ui, sans-serif" },
+  'Caslon + Hanken': { serif: "'Libre Caslon Text', Georgia, serif", sans: "'Hanken Grotesk', system-ui, sans-serif" }
+};
+const THEMES = {
+  light: { paper: '#F8F5EF', ink: '#1F1B16', muted: '#686054', rule: '#E2DACB', mark: 'rgba(240,196,72,0.5)' },
+  off:   { paper: '#0D0B09', ink: '#5E564B', muted: '#4A433A', rule: '#1E1A16', mark: 'rgba(214,165,52,0.2)' },
+  dark:  { paper: '#191612', ink: '#ECE4D5', muted: '#A79C8B', rule: '#36302A', mark: 'rgba(214,165,52,0.35)' }
+};
+const POSTS = [
+  { date: 'Oct 28', title: 'Multi-tenancy in Postgres without losing your mind' },
+  { date: 'Sep 14', title: 'The case for a boring tech stack' },
+  { date: 'Jul 2', title: 'Code reviews that actually help' }
+];
+function lampSound(ctx, on) {
+  const now = ctx.currentTime;
+  const len = Math.floor(ctx.sampleRate * 0.035);
+  const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 7);
+  const click = ctx.createBufferSource(); click.buffer = buf;
+  const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = on ? 2900 : 2300; bp.Q.value = 1.6;
+  const g = ctx.createGain(); g.gain.value = 1.1;
+  click.connect(bp); bp.connect(g); g.connect(ctx.destination); click.start(now);
+  const body = ctx.createOscillator(); body.type = 'triangle';
+  body.frequency.setValueAtTime(on ? 210 : 170, now); body.frequency.exponentialRampToValueAtTime(70, now + 0.05);
+  const bg = ctx.createGain(); bg.gain.setValueAtTime(0.3, now); bg.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+  body.connect(bg); bg.connect(ctx.destination); body.start(now); body.stop(now + 0.07);
+  const tick = ctx.createBufferSource(); tick.buffer = buf;
+  const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 3800;
+  const tg = ctx.createGain(); tg.gain.value = 0.35;
+  tick.connect(hp); hp.connect(tg); tg.connect(ctx.destination); tick.start(now + 0.03);
+}
+class Component extends DCLogic {
+  audio() {
+    if (!this.ctx) { const C = window.AudioContext || window.webkitAudioContext; if (C) this.ctx = new C(); }
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+    return this.ctx;
+  }
+  lamp(dark) {
+    const flip = () => { const c = this.audio(); if (c) lampSound(c, dark); this.setState({ dark: !dark, flashed: dark ? Date.now() : 0 }); };
+    return {
+      down: (e) => { this.drag = { y: e.clientY, armed: false }; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {} this.audio(); this.setState({ dragging: true }); },
+      move: (e) => {
+        if (!this.drag) return;
+        const dy = Math.max(0, Math.min(44, e.clientY - this.drag.y));
+        if (dy >= 28 && !this.drag.armed) { this.drag.armed = true; flip(); }
+        this.setState({ pull: dy });
+      },
+      up: () => { if (!this.drag) return; this.drag = null; this.setState({ pull: 0, dragging: false }); },
+      key: (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); flip(); } }
+    };
+  }
+  renderVals() {
+    const dark = this.state.dark ?? true;
+    const t = dark ? THEMES.off : THEMES.light;
+    const f = FONTS[this.props.fonts] || FONTS['Literata + Schibsted'];
+    const accent = dark ? '#F0C448' : (this.props.accent ?? '#2E4A7D');
+    const pull = this.state.pull || 0;
+    const dragging = !!this.state.dragging;
+    return {
+      showProjects: this.props.projectsPage ?? true,
+      dark,
+      rootStyle: `--paper:${t.paper};--ink:${t.ink};--muted:${t.muted};--rule:${t.rule};--mark:${t.mark};--accent:${accent};--serif:${f.serif};--sans:${f.sans}`,
+      lamp: this.lamp(dark),
+      lampClass: dragging ? 'lamp dragging' : 'lamp',
+      cordStyle: `display:block;transform:translateY(${pull}px);transition:${dragging ? 'none' : 'transform 520ms cubic-bezier(.3,1.9,.5,1)'}`,
+      off: dark,
+      on: !dark,
+      flash: !dark && !!this.state.flashed,
+      shellCls: dark ? 'lights-off' : '',
+      hint: dark ? 'pull me ↑' : 'pull me',
+      posts: POSTS
+    };
+  }
+}
+</script>
+</body>
+</html>

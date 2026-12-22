@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home — Igor Pavkovic</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..700&amp;family=Schibsted+Grotesk:ital,wght@0,400..700;1,400..700&amp;family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Hanken+Grotesk:wght@400..700&amp;family=Nanum+Pen+Script&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+a:hover{color:inherit}
+.u{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--rule);transition:text-decoration-color 200ms}
+.u:hover{text-decoration-color:currentColor}
+.nav a{border-bottom:1px solid transparent;transition:border-color 200ms}
+.nav a:hover{border-color:currentColor}
+.lamp{position:relative;background:none;border:0;padding:0;width:44px;height:84px;color:inherit;cursor:grab;touch-action:none;display:flex;justify-content:center}
+.lamp.dragging{cursor:grabbing}
+.lamp:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.lamp:hover:not(.dragging) .tease,.lamp:focus-visible .tease{animation:tease 1.6s ease-in-out infinite}
+@keyframes tease{0%,50%,100%{transform:translateY(0)}8%{transform:translateY(10px)}15%{transform:translateY(-2px)}22%{transform:translateY(6px)}29%{transform:translateY(0)}}
+.lamp .hint{position:absolute;right:40px;top:52px;white-space:nowrap;font-family:'Nanum Pen Script',cursive;font-size:22px;color:var(--muted);opacity:0;transform:translateX(6px);transition:all 300ms ease;pointer-events:none}
+.lamp:hover .hint,.lamp:focus-visible .hint{opacity:1;transform:none}
+.row .t{background-image:linear-gradient(var(--mark),var(--mark));background-repeat:no-repeat;background-size:0% 38%;background-position:0 90%;transition:background-size 380ms cubic-bezier(.6,.1,.2,1)}
+.row:hover .t,.row:focus-visible .t{background-size:100% 38%}
+.card{transform:rotate(1.6deg);transition:transform 450ms cubic-bezier(.3,1.4,.5,1)}
+.card:hover{transform:rotate(-.4deg) translateY(-3px)}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out 220ms ease both}
+::view-transition-new(root){animation:vt-in 380ms 80ms cubic-bezier(.2,.7,.2,1) both}
+::view-transition-group(post-title){animation-duration:520ms;animation-timing-function:cubic-bezier(.3,.9,.25,1)}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+</style>
+</helmet>
+<div style="{{rootStyle}}">
+<div style="position: relative; min-height: 100vh; background: var(--paper); color: var(--ink); font-family: var(--sans); transition: background 500ms ease, color 500ms ease; overflow: hidden">
+<sc-if value="{{dark}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; top: -260px; right: 8%; width: 900px; height: 760px; background: radial-gradient(closest-side, rgba(255,196,120,0.09), rgba(255,196,120,0)); pointer-events: none"></div>
+</sc-if>
+
+<header style="position: relative; max-width: 1040px; margin: 0 auto; padding: 0 40px; display: flex; align-items: flex-start; justify-content: space-between; gap: 24px">
+<a href="Main.dc.html" style="padding-top: 30px; font-family: var(--serif); font-size: 20px; font-weight: 600; letter-spacing: -0.01em">Igor Pavkovic</a>
+<nav class="nav" aria-label="Main" style="display: flex; align-items: flex-start; gap: 28px; font-size: 15px">
+<a href="Articles.dc.html" style="margin-top: 33px">Writing</a>
+<sc-if value="{{showProjects}}" hint-placeholder-val="{{ true }}">
+<a href="Projects.dc.html" style="margin-top: 33px">Projects</a>
+</sc-if>
+<a href="About.dc.html" style="margin-top: 33px">About</a>
+<button type="button" class="{{lampClass}}" aria-label="Lamp cord. Pull down, or press the down arrow, to switch the lights" onPointerDown="{{lamp.down}}" onPointerMove="{{lamp.move}}" onPointerUp="{{lamp.up}}" onPointerCancel="{{lamp.up}}" onKeyDown="{{lamp.key}}">
+<span class="hint" aria-hidden="true">pull me</span>
+<span class="tease" style="display: block">
+<span style="{{cordStyle}}">
+<svg width="16" height="72" viewBox="0 0 16 72" aria-hidden="true" style="overflow: visible; display: block"><line x1="8" y1="-120" x2="8" y2="58" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2.5"></line><path d="M4.5 58 h7 l-1 9 a2.5 2.5 0 0 1 -5 0 z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path></svg>
+</span>
+</span>
+</button>
+</nav>
+</header>
+
+<main style="position: relative; max-width: 1040px; margin: 0 auto; padding: 0 40px">
+<section style="padding: 96px 0 72px; max-width: 680px">
+<p style="margin: 0; font-family: var(--serif); font-size: 28px; line-height: 1.45; font-weight: 400; letter-spacing: -0.01em">I’m Igor, a fullstack engineer building SaaS products — from database schemas to the pixels people click.</p>
+<p style="margin: 22px 0 0; font-family: var(--serif); font-size: 20px; line-height: 1.65; color: var(--muted)">I write here about architecture, product engineering, and whatever I’m figuring out at the moment. You can also find me on <a class="u" href="https://www.linkedin.com/in/theigorp/" style="color: var(--ink)">LinkedIn</a> and <a class="u" href="https://github.com/theigorp" style="color: var(--ink)">GitHub</a>, or read <a class="u" href="About.dc.html" style="color: var(--ink)">a bit more about me</a>.</p>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 72px; align-items: flex-start; padding-bottom: 120px">
+<div style="flex: 999 1 520px; min-width: 0; max-width: 680px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 12px; border-bottom: 1px solid var(--rule)">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">Recent writing</h2>
+<a class="u" href="Articles.dc.html" style="font-size: 14px; color: var(--muted)">All posts</a>
+</div>
+<sc-for list="{{posts}}" as="p" hint-placeholder-count="4">
+<a class="row" href="Article.dc.html" onClick="{{p.go}}" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; padding: 20px 0; border-bottom: 1px solid var(--rule)">
+<span class="t" style="font-family: var(--serif); font-size: 21px; line-height: 1.35; letter-spacing: -0.005em">{{p.title}}</span>
+<span style="font-size: 14px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums">{{p.date}}</span>
+</a>
+</sc-for>
+</div>
+
+<aside style="flex: 1 1 260px; max-width: 300px; padding-top: 8px">
+<div class="card" style="position: relative; background: var(--card); border: 1px solid var(--rule); padding: 34px 26px 24px; background-image: repeating-linear-gradient(to bottom, transparent 0 31px, var(--rule) 31px 32px); background-position: 0 66px; box-shadow: 0 18px 30px -24px rgba(40,30,15,0.35)">
+<div aria-hidden="true" style="position: absolute; top: -12px; left: 50%; width: 96px; height: 24px; transform: translateX(-50%) rotate(-3deg); background: var(--tape)"></div>
+<p style="margin: 0 0 16px; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--margin)">Currently</p>
+<dl style="margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; font-size: 15px; line-height: 32px">
+<sc-for list="{{now}}" as="r" hint-placeholder-count="5">
+<dt style="color: var(--muted); white-space: nowrap">{{r.label}}</dt><dd style="margin: 0; font-family: 'Nanum Pen Script', cursive; font-size: 25px; color: var(--accent)">{{r.value}}</dd>
+</sc-for>
+</dl>
+<p style="margin: 16px 0 0; font-size: 12px; color: var(--muted)">updated [month year]</p>
+</div>
+</aside>
+</section>
+</main>
+
+<footer style="position: relative; max-width: 1040px; margin: 0 auto; padding: 32px 40px 56px; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--muted)">
+<span>© 2026 Igor Pavkovic</span>
+<div class="nav" style="display: flex; gap: 22px">
+<a href="https://www.linkedin.com/in/theigorp/">LinkedIn</a>
+<a href="https://github.com/theigorp">GitHub</a>
+<a href="About.dc.html#cv">CV</a>
+<a href="Privacy.dc.html">Privacy</a>
+</div>
+</footer>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"fonts":{"editor":"enum","options":["Literata + Schibsted","Schibsted only","Caslon + Hanken"],"default":"Literata + Schibsted"},"accent":{"editor":"color","default":"#2E4A7D","options":["#2E4A7D","#8A3B2E","#3F5B3A","#5B3F6E"]},"showWorking":{"editor":"boolean","default":true,"section":"Currently card"},"showBuilding":{"editor":"boolean","default":true,"section":"Currently card"},"showReading":{"editor":"boolean","default":true,"section":"Currently card"},"showLearning":{"editor":"boolean","default":true,"section":"Currently card"},"showLiving":{"editor":"boolean","default":true,"section":"Currently card"},"projectsPage":{"editor":"boolean","default":true,"section":"Experiments"},"$preview":{"width":1280,"height":1500}}'>
+const FONTS = {
+  'Literata + Schibsted': { serif: "'Literata', Georgia, serif", sans: "'Schibsted Grotesk', system-ui, sans-serif" },
+  'Schibsted only': { serif: "'Schibsted Grotesk', system-ui, sans-serif", sans: "'Schibsted Grotesk', system-ui, sans-serif" },
+  'Caslon + Hanken': { serif: "'Libre Caslon Text', Georgia, serif", sans: "'Hanken Grotesk', system-ui, sans-serif" }
+};
+const THEMES = {
+  light: { paper: '#F8F5EF', card: '#FFFDF8', ink: '#1F1B16', muted: '#686054', rule: '#E2DACB', margin: '#A84E38', mark: 'rgba(240,196,72,0.5)', tape: 'rgba(214,200,166,0.75)' },
+  dark:  { paper: '#191612', card: '#221E19', ink: '#ECE4D5', muted: '#A79C8B', rule: '#36302A', margin: '#D98A74', mark: 'rgba(214,165,52,0.35)', tape: 'rgba(120,106,82,0.6)' }
+};
+function lampSound(ctx, on) {
+  const now = ctx.currentTime;
+  const len = Math.floor(ctx.sampleRate * 0.035);
+  const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 7);
+  const click = ctx.createBufferSource(); click.buffer = buf;
+  const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = on ? 2900 : 2300; bp.Q.value = 1.6;
+  const g = ctx.createGain(); g.gain.value = 1.1;
+  click.connect(bp); bp.connect(g); g.connect(ctx.destination); click.start(now);
+  const body = ctx.createOscillator(); body.type = 'triangle';
+  body.frequency.setValueAtTime(on ? 210 : 170, now); body.frequency.exponentialRampToValueAtTime(70, now + 0.05);
+  const bg = ctx.createGain(); bg.gain.setValueAtTime(0.3, now); bg.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+  body.connect(bg); bg.connect(ctx.destination); body.start(now); body.stop(now + 0.07);
+  const tick = ctx.createBufferSource(); tick.buffer = buf;
+  const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 3800;
+  const tg = ctx.createGain(); tg.gain.value = 0.35;
+  tick.connect(hp); hp.connect(tg); tg.connect(ctx.destination); tick.start(now + 0.03);
+}
+class Component extends DCLogic {
+  audio() {
+    if (!this.ctx) { const C = window.AudioContext || window.webkitAudioContext; if (C) this.ctx = new C(); }
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+    return this.ctx;
+  }
+  lamp(dark) {
+    const flip = () => { const c = this.audio(); if (c) lampSound(c, dark); this.setState({ dark: !dark }); };
+    return {
+      down: (e) => { this.drag = { y: e.clientY, armed: false }; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {} this.audio(); this.setState({ dragging: true }); },
+      move: (e) => {
+        if (!this.drag) return;
+        const dy = Math.max(0, Math.min(44, e.clientY - this.drag.y));
+        if (dy >= 28 && !this.drag.armed) { this.drag.armed = true; flip(); }
+        this.setState({ pull: dy });
+      },
+      up: () => { if (!this.drag) return; this.drag = null; this.setState({ pull: 0, dragging: false }); },
+      key: (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); flip(); } }
+    };
+  }
+  renderVals() {
+    const dark = this.state.dark ?? (this.props.dark ?? false);
+    const t = dark ? THEMES.dark : THEMES.light;
+    const f = FONTS[this.props.fonts] || FONTS['Literata + Schibsted'];
+    const accent = dark ? '#A9BEE6' : (this.props.accent ?? '#2E4A7D');
+    const pull = this.state.pull || 0;
+    const dragging = !!this.state.dragging;
+    return {
+      showProjects: this.props.projectsPage ?? true,
+      dark,
+      rootStyle: `--paper:${t.paper};--card:${t.card};--ink:${t.ink};--muted:${t.muted};--rule:${t.rule};--margin:${t.margin};--mark:${t.mark};--tape:${t.tape};--accent:${accent};--serif:${f.serif};--sans:${f.sans}`,
+      lamp: this.lamp(dark),
+      lampClass: dragging ? 'lamp dragging' : 'lamp',
+      cordStyle: `display:block;transform:translateY(${pull}px);transition:${dragging ? 'none' : 'transform 520ms cubic-bezier(.3,1.9,.5,1)'}`,
+      now: [
+        { key: 'showWorking', label: 'working at', value: '[company]' },
+        { key: 'showBuilding', label: 'building', value: '[what you’re working on]' },
+        { key: 'showReading', label: 'reading', value: '[a book]' },
+        { key: 'showLearning', label: 'learning', value: '[something new]' },
+        { key: 'showLiving', label: 'living in', value: '[your city]' }
+      ].filter((r) => this.props[r.key] ?? true),
+      posts: [
+        { title: 'Multi-tenancy in Postgres without losing your mind', date: 'Oct 28, 2026' },
+        { title: 'The case for a boring tech stack', date: 'Sep 14, 2026' },
+        { title: 'Code reviews that actually help', date: 'Jul 2, 2026' },
+        { title: 'Hello, world — why I’m starting to write', date: 'May 20, 2026' }
+      ].map((p) => ({ ...p, go: (e) => { const t = e.currentTarget.querySelector('.t'); if (t) t.style.viewTransitionName = 'post-title'; } }))
+    };
+  }
+}
+</script>
+</body>
+</html>

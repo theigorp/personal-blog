@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Server error — Igor Pavkovic</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..700&amp;family=Schibsted+Grotesk:ital,wght@0,400..700;1,400..700&amp;family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Hanken+Grotesk:wght@400..700&amp;family=Nanum+Pen+Script&amp;family=JetBrains+Mono:wght@400&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+a:hover{color:inherit}
+.nav a{border-bottom:1px solid transparent;transition:border-color 200ms}
+.nav a:hover{border-color:currentColor}
+.sign{width:300px;margin:0 auto;transform-origin:150px 6px;cursor:default;-webkit-tap-highlight-color:transparent}
+.sign.a{animation:settle-a 2.6s cubic-bezier(.3,.6,.4,1) both}
+.sign.b{animation:settle-b 1.8s cubic-bezier(.3,.6,.4,1) both}
+@keyframes settle-a{0%{transform:rotate(5deg)}22%{transform:rotate(-3.4deg)}44%{transform:rotate(2deg)}66%{transform:rotate(-1.6deg)}84%{transform:rotate(-.6deg)}100%{transform:rotate(-1deg)}}
+@keyframes settle-b{0%{transform:rotate(-1deg)}20%{transform:rotate(2.2deg)}45%{transform:rotate(-2.2deg)}70%{transform:rotate(.2deg)}100%{transform:rotate(-1deg)}}
+.card{position:relative;margin-top:-12px;padding:34px 28px 26px;background:var(--card);border:1px solid var(--rule);border-radius:3px;box-shadow:0 1px 0 var(--rule),0 14px 28px -18px rgba(0,0,0,.35);text-align:center}
+.hole{position:absolute;top:8px;width:7px;height:7px;border-radius:50%;background:var(--paper);box-shadow:inset 0 1px 1px rgba(0,0,0,.25)}
+.pen{margin:0;font-family:'Nanum Pen Script',cursive;font-weight:400;font-size:62px;line-height:1;color:var(--ink);letter-spacing:.01em}
+.fix{position:relative;display:inline-block;margin:0 .08em}
+.fix s{text-decoration:none;position:relative;display:inline-block}
+.fix s svg{position:absolute;left:-30%;top:12%;width:160%;height:70%;overflow:visible}
+.fix ins{position:absolute;left:50%;top:-.7em;text-decoration:none;font-size:.74em;color:var(--pen);transform:translateX(-38%) rotate(-7deg);white-space:nowrap}
+.tag{position:absolute;right:12px;bottom:9px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;color:var(--muted)}
+.broken{position:relative;background:none;border:0;padding:0;width:44px;height:84px;color:var(--muted);cursor:pointer;display:flex;justify-content:center;-webkit-tap-highlight-color:transparent}
+.broken:focus-visible{outline:2px solid var(--pen);outline-offset:2px;border-radius:4px}
+.broken .hint{position:absolute;right:40px;top:40px;white-space:nowrap;font-family:'Nanum Pen Script',cursive;font-size:22px;color:var(--muted);opacity:0;transform:translateX(6px);transition:all 300ms ease;pointer-events:none}
+.broken:hover .hint,.broken:focus-visible .hint{opacity:1;transform:none}
+.broken .end{transform-origin:8px 0;animation:dangle 3.4s ease-in-out infinite}
+.broken.za .end{animation:jolt-a 520ms ease-out,dangle 3.4s 520ms ease-in-out infinite}
+.broken.zb .end{animation:jolt-b 520ms ease-out,dangle 3.4s 520ms ease-in-out infinite}
+@keyframes dangle{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-3deg)}}
+@keyframes jolt-a{20%{transform:rotate(16deg)}45%{transform:rotate(-10deg)}70%{transform:rotate(5deg)}}
+@keyframes jolt-b{20%{transform:rotate(16deg)}45%{transform:rotate(-10deg)}70%{transform:rotate(5deg)}}
+.spark{opacity:0;animation:spark 4.6s steps(1) infinite}
+.broken.za .spark{animation:spark-a 520ms steps(1),spark 4.6s 520ms steps(1) infinite}
+.broken.zb .spark{animation:spark-b 520ms steps(1),spark 4.6s 520ms steps(1) infinite}
+@keyframes spark{0%,80%,83%,86%,100%{opacity:0}81%,84%{opacity:1}}
+@keyframes spark-a{0%,40%{opacity:1}20%,60%,100%{opacity:0}}
+@keyframes spark-b{0%,40%{opacity:1}20%,60%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.broken .end,.broken .spark{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.sign.a,.sign.b{animation:none;transform:rotate(-1deg)}}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out 220ms ease both}
+::view-transition-new(root){animation:vt-in 380ms 80ms cubic-bezier(.2,.7,.2,1) both}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+</style>
+</helmet>
+<div style="{{rootStyle}}">
+<div style="position: relative; min-height: 100vh; background: var(--paper); color: var(--ink); font-family: var(--sans); overflow: hidden">
+
+<header style="position: relative; max-width: 1040px; margin: 0 auto; padding: 0 40px; display: flex; align-items: flex-start; justify-content: space-between; gap: 24px">
+<a href="Main.dc.html" style="padding-top: 30px; font-family: var(--serif); font-size: 20px; font-weight: 600; letter-spacing: -0.01em">Igor Pavkovic</a>
+<nav class="nav" aria-label="Main" style="display: flex; align-items: flex-start; gap: 28px; font-size: 15px">
+<a href="Articles.dc.html" style="margin-top: 33px">Writing</a>
+<sc-if value="{{showProjects}}" hint-placeholder-val="{{ true }}">
+<a href="Projects.dc.html" style="margin-top: 33px">Projects</a>
+</sc-if>
+<a href="About.dc.html" style="margin-top: 33px">About</a>
+<button type="button" class="{{cordCls}}" aria-label="The lamp cord is broken" onClick="{{zap}}">
+<span class="hint" aria-hidden="true">{{hint}}</span>
+<svg width="16" height="72" viewBox="0 0 16 72" aria-hidden="true" style="overflow: visible; display: block">
+<line x1="8" y1="-120" x2="8" y2="0" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2.5"></line>
+<g class="end">
+<line x1="8" y1="0" x2="8" y2="30" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2.5"></line>
+<path d="M8 30 l-3 4 M8 30 l0 5 M8 30 l3 4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"></path>
+<g class="spark" stroke="#E0A93A" stroke-width="1.4" stroke-linecap="round"><path d="M8 38 l0 5 M3 36 l-3 3 M13 36 l3 3 M2 42 l-4 1 M14 42 l4 1"></path></g>
+</g>
+</svg>
+</button>
+</nav>
+</header>
+
+<main style="position: relative; max-width: 680px; margin: 0 auto; padding: 96px 24px 140px">
+<div class="{{signCls}}" onPointerEnter="{{nudge}}" onClick="{{nudge}}">
+<svg width="300" height="76" viewBox="0 0 300 76" aria-hidden="true" style="position: relative; z-index: 1; display: block; overflow: visible">
+<path d="M150 6 L44 75.5 M150 6 L256 75.5" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round"></path>
+<circle cx="150" cy="6" r="3.2" fill="var(--muted)"></circle>
+</svg>
+<div class="card">
+<span class="hole" style="left: 40.5px"></span>
+<span class="hole" style="right: 40.5px"></span>
+<h1 class="pen" aria-label="Back in ten minutes">
+<span style="display: block">Back in</span>
+<span style="display: block; margin-top: 6px"><span class="fix"><s>5<svg viewBox="0 0 40 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14 C8 4, 12 18, 18 9 S28 3, 30 12 S36 16, 39 6" fill="none" stroke="var(--pen)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path><path d="M3 9 C12 13, 22 6, 38 11" fill="none" stroke="var(--pen)" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"></path></svg></s><ins>10</ins></span> min</span>
+</h1>
+<span class="tag">500</span>
+</div>
+</div>
+<p style="margin: 56px auto 0; max-width: 30ch; text-align: center; font-family: var(--serif); font-size: 18px; line-height: 1.6; color: var(--muted)">Something broke on my end. I’m on it.</p>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"fonts":{"editor":"enum","options":["Literata + Schibsted","Schibsted only","Caslon + Hanken"],"default":"Literata + Schibsted"},"theme":{"editor":"enum","options":["Light","Dark"],"default":"Light"},"projectsPage":{"editor":"boolean","default":true,"section":"Experiments"},"$preview":{"width":1280,"height":1000}}'>
+const FONTS = {
+  'Literata + Schibsted': { serif: "'Literata', Georgia, serif", sans: "'Schibsted Grotesk', system-ui, sans-serif" },
+  'Schibsted only': { serif: "'Schibsted Grotesk', system-ui, sans-serif", sans: "'Schibsted Grotesk', system-ui, sans-serif" },
+  'Caslon + Hanken': { serif: "'Libre Caslon Text', Georgia, serif", sans: "'Hanken Grotesk', system-ui, sans-serif" }
+};
+const THEMES = {
+  light: { paper: '#F8F5EF', ink: '#1F1B16', muted: '#686054', rule: '#E2DACB', card: '#FFFDF8', pen: '#2E4A7D' },
+  dark:  { paper: '#191612', ink: '#ECE4D5', muted: '#A79C8B', rule: '#36302A', card: '#221E19', pen: '#9DB4DE' }
+};
+function fizz(ctx) {
+  const now = ctx.currentTime;
+  const len = Math.floor(ctx.sampleRate * 0.16);
+  const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (Math.random() < 0.08 ? 1 : 0.1) * (1 - i / len);
+  const src = ctx.createBufferSource(); src.buffer = buf;
+  const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 2500;
+  const g = ctx.createGain(); g.gain.value = 0.45;
+  src.connect(hp); hp.connect(g); g.connect(ctx.destination); src.start(now);
+}
+class Component extends DCLogic {
+  audio() {
+    if (!this.ctx) { const C = window.AudioContext || window.webkitAudioContext; if (C) this.ctx = new C(); }
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+    return this.ctx;
+  }
+  renderVals() {
+    const t = this.props.theme === 'Dark' ? THEMES.dark : THEMES.light;
+    const f = FONTS[this.props.fonts] || FONTS['Literata + Schibsted'];
+    const n = this.state.nudges || 0;
+    return {
+      showProjects: this.props.projectsPage ?? true,
+      rootStyle: `--paper:${t.paper};--ink:${t.ink};--muted:${t.muted};--rule:${t.rule};--card:${t.card};--pen:${t.pen};--serif:${f.serif};--sans:${f.sans}`,
+      signCls: n % 2 ? 'sign b' : 'sign a',
+      cordCls: this.state.zaps ? (this.state.zaps % 2 ? 'broken za' : 'broken zb') : 'broken',
+      hint: this.state.zaps ? 'still broken' : 'don’t bother',
+      zap: () => { const c = this.audio(); if (c) fizz(c); this.setState({ zaps: (this.state.zaps || 0) + 1 }); },
+      nudge: () => {
+        const now = Date.now();
+        if (this.lastNudge && now - this.lastNudge < 1200) return;
+        this.lastNudge = now;
+        this.setState({ nudges: n + 1 });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

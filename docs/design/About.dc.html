@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>About — Igor Pavkovic</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..700&amp;family=Schibsted+Grotesk:ital,wght@0,400..700;1,400..700&amp;family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Hanken+Grotesk:wght@400..700&amp;family=Nanum+Pen+Script&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+a:hover{color:inherit}
+.nav a{border-bottom:1px solid transparent;transition:border-color 200ms}
+.nav a:hover{border-color:currentColor}
+.lamp{position:relative;background:none;border:0;padding:0;width:44px;height:84px;color:inherit;cursor:grab;touch-action:none;display:flex;justify-content:center}
+.lamp.dragging{cursor:grabbing}
+.lamp:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.lamp:hover:not(.dragging) .tease,.lamp:focus-visible .tease{animation:tease 1.6s ease-in-out infinite}
+@keyframes tease{0%,50%,100%{transform:translateY(0)}8%{transform:translateY(10px)}15%{transform:translateY(-2px)}22%{transform:translateY(6px)}29%{transform:translateY(0)}}
+.lamp .hint{position:absolute;right:40px;top:52px;white-space:nowrap;font-family:'Nanum Pen Script',cursive;font-size:22px;color:var(--muted);opacity:0;transform:translateX(6px);transition:all 300ms ease;pointer-events:none}
+.lamp:hover .hint,.lamp:focus-visible .hint{opacity:1;transform:none}
+.polaroid{perspective:1200px;background:none;border:0;padding:0;cursor:pointer;width:280px;height:336px;transform:rotate(-2.5deg);transition:transform 400ms ease;font:inherit;color:inherit}
+.polaroid:hover{transform:rotate(-1deg) translateY(-3px)}
+.flip{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 700ms cubic-bezier(.4,.2,.2,1)}
+.flip.back{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.rear{transform:rotateY(180deg)}
+.ext{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--rule);transition:padding 250ms ease}
+.ext:hover{padding-left:6px}
+.ext:hover .arr{color:var(--ink)}
+.hold{position:relative;overflow:hidden;min-height:40px;padding:0 16px;border:1px solid var(--rule);border-radius:999px;background:none;font:inherit;font-family:var(--sans);font-size:14px;color:var(--ink);cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}
+.hold .fill{position:absolute;inset:0;width:0;background:var(--mark);transition:width 180ms ease}
+.hold.on .fill{width:100%;transition:width 900ms linear}
+.hold:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.typed{display:inline-block;white-space:nowrap;animation:type 700ms steps(18) both}
+@keyframes type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.folder{position:relative;flex:0 0 auto;width:260px;height:210px;border:0;padding:0;background:none;cursor:pointer;perspective:700px}
+.folder .back{position:absolute;left:0;right:0;bottom:0;height:180px;background:var(--folder);border-radius:4px 8px 6px 6px}
+.folder .back::before{content:'';position:absolute;left:0;top:-14px;width:96px;height:18px;background:var(--folder);border-radius:6px 10px 0 0}
+.folder .sheet{position:absolute;left:22px;right:22px;top:40px;height:160px;box-sizing:border-box;padding:14px 16px;background:#FFFDF8;text-align:left;box-shadow:0 2px 6px rgba(40,30,15,.15);display:flex;flex-direction:column;gap:5px;transition:transform 480ms cubic-bezier(.3,1.5,.5,1)}
+.folder .sheet .bar{display:block;height:4px;border-radius:2px;background:#E2DACB}
+.folder .front{position:absolute;left:0;right:0;bottom:0;height:128px;background:var(--folderFront);border-radius:4px 4px 6px 6px;transform-origin:bottom center;transition:transform 480ms cubic-bezier(.3,1.4,.5,1);box-shadow:0 -1px 0 rgba(0,0,0,.06)}
+.folder:hover .sheet,.folder:focus-visible .sheet{transform:translateY(-58px) rotate(-2.5deg)}
+.folder:hover .front,.folder:focus-visible .front{transform:rotateX(-24deg)}
+.folder:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:8px}
+@media (hover:none){.folder .sheet{transform:translateY(-24px)}}
+.cvsheet{animation:cv-in 520ms cubic-bezier(.2,1.2,.4,1) both}
+@keyframes cv-in{from{opacity:0;transform:translateY(80px) rotate(-2deg) scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cvsheet,.typed{animation:none}}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out 220ms ease both}
+::view-transition-new(root){animation:vt-in 380ms 80ms cubic-bezier(.2,.7,.2,1) both}
+::view-transition-group(post-title){animation-duration:520ms;animation-timing-function:cubic-bezier(.3,.9,.25,1)}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+</style>
+</helmet>
+<div style="{{rootStyle}}">
+<div style="position: relative; min-height: 100vh; background: var(--paper); color: var(--ink); font-family: var(--sans); transition: background 500ms ease, color 500ms ease; overflow: hidden">
+
+<header style="max-width: 1040px; margin: 0 auto; padding: 0 40px; display: flex; align-items: flex-start; justify-content: space-between; gap: 24px">
+<a href="Main.dc.html" style="padding-top: 30px; font-family: var(--serif); font-size: 20px; font-weight: 600; letter-spacing: -0.01em">Igor Pavkovic</a>
+<nav class="nav" aria-label="Main" style="display: flex; align-items: flex-start; gap: 28px; font-size: 15px">
+<a href="Articles.dc.html" style="margin-top: 33px">Writing</a>
+<sc-if value="{{showProjects}}" hint-placeholder-val="{{ true }}">
+<a href="Projects.dc.html" style="margin-top: 33px">Projects</a>
+</sc-if>
+<a href="About.dc.html" aria-current="page" style="margin-top: 33px; border-bottom-color: currentColor">About</a>
+<button type="button" class="{{lampClass}}" aria-label="Lamp cord. Pull down, or press the down arrow, to switch the lights" onPointerDown="{{lamp.down}}" onPointerMove="{{lamp.move}}" onPointerUp="{{lamp.up}}" onPointerCancel="{{lamp.up}}" onKeyDown="{{lamp.key}}">
+<span class="hint" aria-hidden="true">pull me</span>
+<span class="tease" style="display: block">
+<span style="{{cordStyle}}">
+<svg width="16" height="72" viewBox="0 0 16 72" aria-hidden="true" style="overflow: visible; display: block"><line x1="8" y1="-120" x2="8" y2="58" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2.5"></line><path d="M4.5 58 h7 l-1 9 a2.5 2.5 0 0 1 -5 0 z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path></svg>
+</span>
+</span>
+</button>
+</nav>
+</header>
+
+<main style="max-width: 1040px; margin: 0 auto; padding: 88px 40px 120px">
+<section style="display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start">
+<div style="flex: 999 1 480px; min-width: 0; max-width: 640px">
+<h1 style="margin: 0; font-family: var(--serif); font-size: 30px; line-height: 1.3; font-weight: 600; letter-spacing: -0.015em">Hi, I’m Igor.</h1>
+<div style="margin-top: 24px; display: flex; flex-direction: column; gap: 20px; font-family: var(--serif); font-size: 19px; line-height: 1.75">
+<p style="margin: 0">I’m a fullstack engineer who likes shipping things that last. I work across the whole stack — designing APIs and data models, building interfaces, and getting it all deployed and observable.</p>
+<p style="margin: 0">Most of my time goes into SaaS products, where the interesting problems sit right between engineering and business.</p>
+<p style="margin: 0">I started this blog to think out loud. Writing forces me to understand things properly, and if a post saves someone else an afternoon of debugging or a bad architectural decision, even better.</p>
+</div>
+</div>
+
+<div style="flex: 1 1 280px; display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 8px">
+<button class="polaroid" type="button" onClick="{{flip}}" aria-pressed="{{flipped}}" aria-label="Flip the photo over">
+<div class="{{flipClass}}">
+<div class="face" style="background: var(--card); padding: 14px 14px 60px; box-sizing: border-box; box-shadow: 0 1px 0 var(--rule), 0 24px 40px -28px rgba(40,30,15,0.5); display: flex; flex-direction: column">
+<div style="flex: 1; background: var(--card2); border: 1px dashed var(--rule); display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--muted)">[your photo]</div>
+<span style="position: absolute; left: 0; right: 0; bottom: 16px; text-align: center; font-family: 'Nanum Pen Script', cursive; font-size: 28px; color: var(--ink)">me, [year]</span>
+</div>
+<div class="face rear" style="background: var(--card); padding: 28px; box-sizing: border-box; box-shadow: 0 24px 40px -28px rgba(40,30,15,0.5); display: flex; flex-direction: column; justify-content: center; text-align: left; background-image: repeating-linear-gradient(to bottom, transparent 0 29px, var(--rule) 29px 30px)">
+<span style="font-family: 'Nanum Pen Script', cursive; font-size: 28px; line-height: 30px; color: var(--accent)">[where this was taken, and one true thing about that day]</span>
+</div>
+</div>
+</button>
+<span aria-hidden="true" style="font-family: 'Nanum Pen Script', cursive; font-size: 22px; color: var(--muted)">(turn it over)</span>
+</div>
+</section>
+
+<section style="margin-top: 104px; max-width: 880px">
+<h2 style="margin: 0; padding-bottom: 12px; border-bottom: 1px solid var(--ink); font-size: 15px; font-weight: 600">What I spend my days on</h2>
+<ol style="margin: 0; padding: 0; list-style: none">
+<sc-for list="{{focus}}" as="f" hint-placeholder-count="3">
+<li style="display: flex; flex-wrap: wrap; gap: 8px 48px; align-items: baseline; padding: 26px 0; border-bottom: 1px solid var(--rule)">
+<h3 style="flex: 1 1 220px; margin: 0; font-family: var(--serif); font-size: 21px; font-weight: 600; letter-spacing: -0.01em">{{f.title}}</h3>
+<p style="flex: 2 1 380px; margin: 0; font-size: 16px; line-height: 1.65; color: var(--muted)">{{f.body}}</p>
+</li>
+</sc-for>
+</ol>
+</section>
+
+<sc-if value="{{cv.on}}" hint-placeholder-val="{{ true }}">
+<section id="cv" style="margin-top: 96px; max-width: 880px; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: center">
+<button type="button" class="folder" onClick="{{cv.open}}" aria-label="Open my CV">
+<span class="back" aria-hidden="true"></span>
+<span class="sheet" aria-hidden="true">
+<span style="display: block; font-family: var(--serif); font-size: 13px; font-weight: 600; color: #1F1B16">Igor Pavkovic</span>
+<span style="display: block; margin-top: 2px; font-size: 8px; color: #686054">Fullstack Software Engineer</span>
+<span class="bar" style="width: 90%; margin-top: 12px"></span><span class="bar" style="width: 76%"></span><span class="bar" style="width: 84%"></span>
+<span class="bar" style="width: 40%; margin-top: 10px; background: #C9BFAE"></span><span class="bar" style="width: 88%"></span><span class="bar" style="width: 70%"></span><span class="bar" style="width: 80%"></span>
+</span>
+<span class="front" aria-hidden="true"><span style="position: absolute; left: 18px; bottom: 16px; padding: 2px 10px; background: var(--card); font-family: 'Nanum Pen Script', cursive; font-size: 24px; color: var(--ink); transform: rotate(-3deg)">CV 2026</span></span>
+</button>
+<div style="flex: 1 1 320px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">The paperwork</h2>
+<p style="margin: 10px 0 0; font-family: var(--serif); font-size: 19px; line-height: 1.6">Same person, more bullet points.</p>
+<div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<button type="button" onClick="{{cv.open}}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--ink); color: var(--paper); font: inherit; font-size: 15px; cursor: pointer">Open my CV</button>
+<a href="#" download="igor-pavkovic-cv.pdf" style="font-size: 15px; text-decoration: underline; text-underline-offset: 3px">Download PDF</a>
+<span style="font-size: 13px; color: var(--muted)">updated [month year]</span>
+</div>
+</div>
+</section>
+</sc-if>
+
+<section style="margin-top: 88px; display: flex; flex-wrap: wrap; gap: 64px; max-width: 880px">
+<div style="flex: 1 1 360px">
+<h2 style="margin: 0; padding-bottom: 12px; border-bottom: 1px solid var(--ink); font-size: 15px; font-weight: 600">Things I can be trusted with</h2>
+<ul style="margin: 0; padding: 18px 0 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; font-size: 15px">
+<sc-for list="{{tools}}" as="tl" hint-placeholder-count="10">
+<li style="display: flex; align-items: center; gap: 10px">
+<svg aria-hidden="true" width="15" height="13" viewBox="0 0 16 14" fill="none" stroke="var(--margin)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 7.5 L 6 12 L 14.5 1.5"></path></svg>
+<span>{{tl}}</span>
+</li>
+</sc-for>
+</ul>
+</div>
+<div style="flex: 1 1 320px">
+<h2 style="margin: 0; padding-bottom: 12px; border-bottom: 1px solid var(--ink); font-size: 15px; font-weight: 600">Find me</h2>
+<div style="font-family: var(--serif); font-size: 19px">
+<a class="ext" href="https://www.linkedin.com/in/theigorp/"><span>LinkedIn</span><span class="arr" style="font-family: var(--sans); font-size: 14px; color: var(--muted)">↗</span></a>
+<a class="ext" href="https://github.com/theigorp"><span>GitHub</span><span class="arr" style="font-family: var(--sans); font-size: 14px; color: var(--muted)">↗</span></a>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 60px; border-bottom: 1px solid var(--rule)">
+<span>Email</span>
+<sc-if value="{{email.hidden}}" hint-placeholder-val="{{ true }}">
+<button type="button" class="{{email.holdClass}}" onPointerDown="{{email.start}}" onPointerUp="{{email.cancel}}" onPointerLeave="{{email.cancel}}" onPointerCancel="{{email.cancel}}" onKeyDown="{{email.key}}" aria-label="Press and hold to reveal my email address (or press Enter)">
+<span class="fill" aria-hidden="true"></span>
+<span style="position: relative">press &amp; hold to reveal</span>
+</button>
+</sc-if>
+<sc-if value="{{email.shown}}" hint-placeholder-val="{{ false }}">
+<span style="display: flex; align-items: center; gap: 12px">
+<a class="typed" href="{{email.mailto}}" style="font-family: var(--sans); font-size: 15px; color: var(--accent)">{{email.address}}</a>
+<button type="button" onClick="{{email.copy}}" style="min-height: 36px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 999px; background: none; font: inherit; font-family: var(--sans); font-size: 13px; color: var(--ink); cursor: pointer">{{email.copyLabel}}</button>
+</span>
+</sc-if>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<sc-if value="{{cv.isOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 30; display: flex; align-items: flex-start; justify-content: center; padding: 40px 20px; overflow-y: auto">
+<button type="button" onClick="{{cv.close}}" aria-label="Close CV" style="position: fixed; inset: 0; border: 0; padding: 0; background: rgba(20,15,10,0.55); cursor: zoom-out"></button>
+<div role="dialog" aria-modal="true" aria-label="CV, 2 pages" class="cvsheet" style="position: relative; width: 100%; max-width: 680px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 4px 14px; color: #F8F5EF; font-size: 14px">
+<span style="font-weight: 600">igor-pavkovic-cv.pdf</span>
+<div style="display: flex; gap: 8px; align-items: center">
+<a href="#" download="igor-pavkovic-cv.pdf" style="min-height: 36px; display: inline-flex; align-items: center; padding: 0 14px; border: 1px solid rgba(248,245,239,0.4); border-radius: 999px">Download</a>
+<a href="#" target="_blank" style="min-height: 36px; display: inline-flex; align-items: center; padding: 0 14px; border: 1px solid rgba(248,245,239,0.4); border-radius: 999px">Open in new tab ↗</a>
+<button type="button" onClick="{{cv.close}}" aria-label="Close" style="width: 36px; height: 36px; border: 0; border-radius: 999px; background: rgba(248,245,239,0.15); color: #F8F5EF; font-size: 18px; cursor: pointer">×</button>
+</div>
+</div>
+<div class="pdfpage" aria-hidden="true" style="aspect-ratio: 210 / 297; background: #FFFFFF; box-shadow: 0 30px 70px -30px rgba(0,0,0,0.65); padding: 9% 10%; box-sizing: border-box; display: flex; flex-direction: column; gap: 30px"><div style="display: flex; flex-direction: column; gap: 10px"><span style="display: block; height: 18px; width: 46%; border-radius: 3px; background: #BDB3A2"></span><span style="display: block; height: 8px; width: 34%; border-radius: 2px; background: #DDD5C7"></span></div><div style="display: flex; flex-direction: column; gap: 9px"><span style="display: block; height: 10px; width: 26%; border-radius: 2px; background: #CFC6B6"></span><span style="display: block; height: 7px; width: 100%; border-radius: 2px; background: #E6DFD2"></span><span style="display: block; height: 7px; width: 94%; border-radius: 2px; background: #E6DFD2"></span><span style="display: block; height: 7px; width: 97%; border-radius: 2px; background: #E6DFD2"></span><span style="display: block; height: 7px; width: 60%; border-radius: 2px; background: #E6DFD2"></span></div><div style="display: flex; flex-direction: column; gap: 9px"><span style="display: block; height: 10px; width: 26%; border-radius: 2px; background: #CFC6B6"></span><span style="display: block; height: 7px; width: 100%; border-radius: 2px; background: #E6DFD2"></span><span style="display: block; height: 7px; width: 96%; border-radius: 2px; background: #E6DFD2"></span><span style="display: block; height: 7px; width: 88%; border-radius: 2px; background: #E6DFD2"></span><span style="display: block; height: 7px; width: 100%; border-radius: 2px; background: #E6DFD2"></span><span style="display: block; height: 7px; width: 72%; border-radius: 2px; background: #E6DFD2"></span></div><div style="display: flex; flex-direction: column; gap: 9px"><span style="display: block; height: 10px; width: 26%; border-radius: 2px; background: #CFC6B6"></span><span style="display: block; height: 7px; width: 100%; border-radius: 2px; background: #E6DFD2"></span><span style="display: block; height: 7px; width: 91%; border-radius: 2px; background: #E6DFD2"></span><span style="display: block; height: 7px; width: 97%; border-radius: 2px; background: #E6DFD2"></span><span style="display: block; height: 7px; width: 54%; border-radius: 2px; background: #E6DFD2"></span></div><div style="display: flex; flex-direction: column; gap: 9px"><span style="display: block; height: 10px; width: 26%; border-radius: 2px; background: #CFC6B6"></span><span style="display: block; height: 7px; width: 100%; border-radius: 2px; background: #E6DFD2"></span><span style="display: block; height: 7px; width: 85%; border-radius: 2px; background: #E6DFD2"></span><span style="display: block; height: 7px; width: 40%; border-radius: 2px; background: #E6DFD2"></span></div></div>
+<p style="margin: 14px 0 22px; text-align: center; font-size: 12px; color: rgba(248,245,239,0.6)">1 / 2</p>
+<div class="pdfpage" aria-hidden="true" style="aspect-ratio: 210 / 297; background: #FFFFFF; box-shadow: 0 30px 70px -30px rgba(0,0,0,0.65); padding: 9% 10%; box-sizing: border-box; display: flex; flex-direction: column; gap: 30px"><div style="display: flex; flex-direction: column; gap: 9px"><span style="display: block; height: 10px; width: 26%; border-radius: 2px; background: #CFC6B6"></span><span style="display: block; height: 7px; width: 100%; border-radius: 2px; background: #E6DFD2"></span><span style="display: block; height: 7px; width: 93%; border-radius: 2px; background: #E6DFD2"></span><span style="display: block; height: 7px; width: 98%; border-radius: 2px; background: #E6DFD2"></span><span style="display: block; height: 7px; width: 66%; border-radius: 2px; background: #E6DFD2"></span></div><div style="display: flex; flex-direction: column; gap: 9px"><span style="display: block; height: 10px; width: 26%; border-radius: 2px; background: #CFC6B6"></span><span style="display: block; height: 7px; width: 100%; border-radius: 2px; background: #E6DFD2"></span><span style="display: block; height: 7px; width: 88%; border-radius: 2px; background: #E6DFD2"></span><span style="display: block; height: 7px; width: 52%; border-radius: 2px; background: #E6DFD2"></span></div></div>
+<p style="margin: 14px 0 0; text-align: center; font-size: 12px; color: rgba(248,245,239,0.6)">2 / 2</p>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"fonts":{"editor":"enum","options":["Literata + Schibsted","Schibsted only","Caslon + Hanken"],"default":"Literata + Schibsted"},"accent":{"editor":"color","default":"#2E4A7D","options":["#2E4A7D","#8A3B2E","#3F5B3A","#5B3F6E"]},"cvExperiment":{"editor":"boolean","default":true,"section":"Experiments"},"projectsPage":{"editor":"boolean","default":true,"section":"Experiments"},"$preview":{"width":1280,"height":2300}}'>
+const FONTS = {
+  'Literata + Schibsted': { serif: "'Literata', Georgia, serif", sans: "'Schibsted Grotesk', system-ui, sans-serif" },
+  'Schibsted only': { serif: "'Schibsted Grotesk', system-ui, sans-serif", sans: "'Schibsted Grotesk', system-ui, sans-serif" },
+  'Caslon + Hanken': { serif: "'Libre Caslon Text', Georgia, serif", sans: "'Hanken Grotesk', system-ui, sans-serif" }
+};
+const THEMES = {
+  light: { paper: '#F8F5EF', card: '#FFFDF8', card2: '#EFE9DD', ink: '#1F1B16', muted: '#686054', rule: '#E2DACB', margin: '#A84E38', mark: 'rgba(240,196,72,0.55)', folder: '#CDA968', folderFront: '#E0C285' },
+  dark:  { paper: '#191612', card: '#221E19', card2: '#2A251F', ink: '#ECE4D5', muted: '#A79C8B', rule: '#36302A', margin: '#D98A74', mark: 'rgba(214,165,52,0.4)', folder: '#7A6440', folderFront: '#93794D' }
+};
+// Assembled only on demand, so the address never appears in the page source.
+const EMAIL_PARTS = ['hello', 'igorpavkovic.com'];
+function lampSound(ctx, on) {
+  const now = ctx.currentTime;
+  const len = Math.floor(ctx.sampleRate * 0.035);
+  const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 7);
+  const click = ctx.createBufferSource(); click.buffer = buf;
+  const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = on ? 2900 : 2300; bp.Q.value = 1.6;
+  const g = ctx.createGain(); g.gain.value = 1.1;
+  click.connect(bp); bp.connect(g); g.connect(ctx.destination); click.start(now);
+  const body = ctx.createOscillator(); body.type = 'triangle';
+  body.frequency.setValueAtTime(on ? 210 : 170, now); body.frequency.exponentialRampToValueAtTime(70, now + 0.05);
+  const bg = ctx.createGain(); bg.gain.setValueAtTime(0.3, now); bg.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+  body.connect(bg); bg.connect(ctx.destination); body.start(now); body.stop(now + 0.07);
+  const tick = ctx.createBufferSource(); tick.buffer = buf;
+  const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 3800;
+  const tg = ctx.createGain(); tg.gain.value = 0.35;
+  tick.connect(hp); hp.connect(tg); tg.connect(ctx.destination); tick.start(now + 0.03);
+}
+class Component extends DCLogic {
+  audio() {
+    if (!this.ctx) { const C = window.AudioContext || window.webkitAudioContext; if (C) this.ctx = new C(); }
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+    return this.ctx;
+  }
+  lamp(dark) {
+    const flip = () => { const c = this.audio(); if (c) lampSound(c, dark); this.setState({ dark: !dark }); };
+    return {
+      down: (e) => { this.drag = { y: e.clientY, armed: false }; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {} this.audio(); this.setState({ dragging: true }); },
+      move: (e) => {
+        if (!this.drag) return;
+        const dy = Math.max(0, Math.min(44, e.clientY - this.drag.y));
+        if (dy >= 28 && !this.drag.armed) { this.drag.armed = true; flip(); }
+        this.setState({ pull: dy });
+      },
+      up: () => { if (!this.drag) return; this.drag = null; this.setState({ pull: 0, dragging: false }); },
+      key: (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); flip(); } }
+    };
+  }
+  renderVals() {
+    const dark = this.state.dark ?? (this.props.dark ?? false);
+    const t = dark ? THEMES.dark : THEMES.light;
+    const f = FONTS[this.props.fonts] || FONTS['Literata + Schibsted'];
+    const accent = dark ? '#A9BEE6' : (this.props.accent ?? '#2E4A7D');
+    const pull = this.state.pull || 0;
+    const dragging = !!this.state.dragging;
+    const flipped = !!this.state.flipped;
+    const revealed = !!this.state.revealed;
+    const address = revealed ? EMAIL_PARTS.join('@') : '';
+    const reveal = () => { clearTimeout(this.holdTimer); this.setState({ revealed: true, holding: false }); };
+    const email = {
+      hidden: !revealed,
+      shown: revealed,
+      address,
+      mailto: revealed ? 'mailto:' + address : '#',
+      holdClass: this.state.holding ? 'hold on' : 'hold',
+      start: () => { clearTimeout(this.holdTimer); this.setState({ holding: true }); this.holdTimer = setTimeout(reveal, 900); },
+      cancel: () => { if (!this.state.holding) return; clearTimeout(this.holdTimer); this.setState({ holding: false }); },
+      key: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); reveal(); } },
+      copyLabel: this.state.copied ? 'copied ✓' : 'copy',
+      copy: () => { try { navigator.clipboard.writeText(address); } catch (err) {} this.setState({ copied: true }); }
+    };
+    const cv = {
+      on: this.props.cvExperiment ?? true,
+      isOpen: !!this.state.cvOpen,
+      open: () => this.setState({ cvOpen: true }),
+      close: () => this.setState({ cvOpen: false })
+    };
+    return {
+      showProjects: this.props.projectsPage ?? true,
+      email,
+      cv,
+      dark,
+      flipped,
+      flipClass: flipped ? 'flip back' : 'flip',
+      flip: () => this.setState({ flipped: !flipped }),
+      rootStyle: `--paper:${t.paper};--card:${t.card};--card2:${t.card2};--ink:${t.ink};--muted:${t.muted};--rule:${t.rule};--margin:${t.margin};--mark:${t.mark};--folder:${t.folder};--folderFront:${t.folderFront};--accent:${accent};--serif:${f.serif};--sans:${f.sans}`,
+      lamp: this.lamp(dark),
+      lampClass: dragging ? 'lamp dragging' : 'lamp',
+      cordStyle: `display:block;transform:translateY(${pull}px);transition:${dragging ? 'none' : 'transform 520ms cubic-bezier(.3,1.9,.5,1)'}`,
+      focus: [
+        { title: 'Product engineering', body: 'Turning fuzzy ideas into shipped features — scoping, building, measuring, and iterating with the people who use them.' },
+        { title: 'SaaS architecture', body: 'Multi-tenant data models, billing, auth, background jobs, and the boring infrastructure that keeps a product up at 3 a.m.' },
+        { title: 'Developer experience', body: 'Codebases that are easy to change: clear boundaries, good tests, fast feedback loops, and documentation people actually read.' }
+      ],
+      tools: ['TypeScript', 'React', 'Node.js', 'PostgreSQL', 'Redis', 'REST & GraphQL', 'Docker', 'AWS', 'CI/CD', 'Testing']
+    };
+  }
+}
+</script>
+</body>
+</html>
