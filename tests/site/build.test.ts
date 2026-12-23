@@ -73,7 +73,7 @@ describe.concurrent("Remarkbox ownership", () => {
   it.each([
     ["is claimed on Home once there is an owner key", "0b1c2d3e-0000-11f1-8000-040140774501", 1],
     ["is not claimed without an owner key", "", 0],
-  ])("%s", async (_, key, tags) => {
+  ])("%s", async (_, key, count) => {
     const site = await createSite({ articles: "none" });
     try {
       const config = join(site.root, "src/lib/site.ts");
@@ -82,7 +82,7 @@ describe.concurrent("Remarkbox ownership", () => {
       await writeFile(config, source.replace(/remarkboxOwnerKey: "[^"]*"/, `remarkboxOwnerKey: "${key}"`));
       await site.build();
       const found = (await site.read("index.html")).match(/<meta name="remarkbox-verify"[^>]*>/g) ?? [];
-      expect(found).toEqual(Array(tags).fill(`<meta name="remarkbox-verify" content="${key}">`));
+      expect(found).toEqual(Array(count).fill(`<meta name="remarkbox-verify" content="${key}">`));
     } finally {
       await site.remove();
     }

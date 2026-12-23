@@ -200,15 +200,16 @@ finish() {
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
-SITE=src/lib/site.ts
+SITE_CONFIG=src/lib/site.ts
 WORKER=personal-blog
 REPO=theigorp/personal-blog
+PRODUCTION_DB=personal-blog-views
+PREVIEW_DB=personal-blog-views-preview
 UUID='^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
 export WRANGLER_HIDE_BANNER=true
 
 die() { printf '\n'; warn "$1"; exit 1; }
 
-# until_yes "question" "hint" repeats the question until the answer is yes.
 until_yes() {
   until confirm "$1"; do note "$2"; done
 }
@@ -216,9 +217,9 @@ until_yes() {
 # ask_site_id KEY "Prompt" fills $KEY in site.ts with a pasted ID, or keeps the one that's there.
 ask_site_id() {
   local key="$1" prompt="$2" value current
-  current=$(sed -nE "s/^  $key: \"(.*)\",\$/\1/p" "$SITE")
+  current=$(sed -nE "s/^  $key: \"(.*)\",\$/\1/p" "$SITE_CONFIG")
   if [[ -n "$current" ]]; then
-    note "$SITE already has $key: $current"
+    note "$SITE_CONFIG already has $key: $current"
     confirm "Replace it?" || return 0
   fi
   while true; do
@@ -227,9 +228,9 @@ ask_site_id() {
     [[ "$value" =~ $UUID ]] && break
     warn "That doesn't look like an ID (8-4-4-4-12 letters and digits). Try again."
   done
-  sed -i.bak -E "s/^  $key: \".*\",\$/  $key: \"$value\",/" "$SITE" && rm "$SITE.bak"
-  grep -qF "  $key: \"$value\"," "$SITE" || die "Couldn't write $key to $SITE."
-  printf '  %s✓ wrote%s %s → %s\n' "$GREEN" "$RESET" "$key" "$SITE"
+  sed -i.bak -E "s/^  $key: \".*\",\$/  $key: \"$value\",/" "$SITE_CONFIG" && rm "$SITE_CONFIG.bak"
+  grep -qF "  $key: \"$value\"," "$SITE_CONFIG" || die "Couldn't write $key to $SITE_CONFIG."
+  printf '  %s✓ wrote%s %s → %s\n' "$GREEN" "$RESET" "$key" "$SITE_CONFIG"
 }
 
 database_id() {
@@ -245,7 +246,7 @@ ensure_database() {
   id=$(database_id "$name") || die "Couldn't list your D1 databases. Run the wizard again."
   if [[ -z "$id" ]]; then
     npx wrangler d1 create "$name" --location weur --update-config=false >/dev/null || die "Couldn't create $name."
-    id=$(database_id "$name")
+    id=$(database_id "$name") || die "Created $name, but couldn't read its ID. Run the wizard again."
   fi
   [[ "$id" =~ $UUID ]] || die "Couldn't read the ID of $name."
   printf -v "$2" '%s' "$id"
@@ -255,7 +256,7 @@ ensure_database() {
 write_databases() {
   node -e '
     const fs = require("fs");
-    const [production, preview] = process.argv.slice(1);
+    const [productionName, production, previewName, preview] = process.argv.slice(1);
     const file = "wrangler.jsonc";
     const text = fs.readFileSync(file, "utf8");
     if (text.includes(production) && text.includes(preview)) process.exit();
@@ -266,15 +267,15 @@ write_databases() {
     }
     const binding = (name, id) => `{ "binding": "VIEWS_DB", "database_name": "${name}", "database_id": "${id}" }`;
     fs.writeFileSync(file, text.replace(anchor, `  "d1_databases": [
-    ${binding("personal-blog-views", production)}
+    ${binding(productionName, production)}
   ],
   "previews": {
     "d1_databases": [
-      ${binding("personal-blog-views-preview", preview)}
+      ${binding(previewName, preview)}
     ]
   },
 `));
-  ' "$1" "$2" || die "The database IDs aren't in wrangler.jsonc yet."
+  ' "$PRODUCTION_DB" "$1" "$PREVIEW_DB" "$2" || die "The database IDs aren't in wrangler.jsonc yet."
   printf '  %s✓ wrote%s both IDs → wrangler.jsonc\n' "$GREEN" "$RESET"
 }
 
@@ -329,9 +330,9 @@ fi
 
 stage "Cloudflare: databases for View counts"
 say "One database for the real site, and one that all PR previews share."
-ensure_database personal-blog-views PRODUCTION_DB
-ensure_database personal-blog-views-preview PREVIEW_DB
-write_databases "$PRODUCTION_DB" "$PREVIEW_DB"
+ensure_database "$PRODUCTION_DB" PRODUCTION_DB_ID
+ensure_database "$PREVIEW_DB" PREVIEW_DB_ID
+write_databases "$PRODUCTION_DB_ID" "$PREVIEW_DB_ID"
 pause
 
 stage "Cloudflare: first deploy"
@@ -376,11 +377,14 @@ until_yes "Is it there?" "Log out of Remarkbox and in again, then look once more
 
 stage "Remarkbox: settings"
 open_url "https://my.remarkbox.com/ns/$HOST/settings"
-step "Untick 'Enable Spam Filter (Hermes)' and save."
-note "It's on by default and sends comment text to another company, UncloseAI. Basic spam scoring stays on."
+step "Recommended: untick 'Enable Spam Filter (Hermes)' and save."
+note "It sends comment text to another company, UncloseAI. Basic spam scoring stays on. If you keep it, the Privacy page has to say so."
+note "Leave the custom stylesheet fields empty: the Remarkbox ticket (#20) fills them."
 open_url "https://my.remarkbox.com/u/settings"
 step "Under Notifications, set replies and watched threads to 'immediately', delivery to 'Email only', and save."
-until_yes "Are both pages saved?" "Save both, then answer y."
+open_url "https://my.remarkbox.com/u/watching"
+step "Set $HOST to 'immediately' and save. This is what emails you about new comments."
+until_yes "Are all three pages saved?" "Save each one, then answer y."
 
 stage "Cloudflare: deploy from GitHub, then a preview"
 open_url "https://dash.cloudflare.com/?to=/:account/workers-and-pages"
@@ -391,21 +395,21 @@ step "Deploy command: npx wrangler deploy"
 step "Preview command: npx wrangler preview, with 'Enable Preview Builds' ticked"
 until_yes "Is $REPO connected with those settings?" "Finish connecting it, then answer y."
 say "Next: commit the IDs, push this branch and open its pull request. That starts the first preview."
-git --no-pager diff --stat -- "$SITE" wrangler.jsonc
+git --no-pager diff --stat -- "$SITE_CONFIG" wrangler.jsonc
 if confirm "Commit, push and open the pull request?"; then
-  if ! git diff --quiet HEAD -- "$SITE" wrangler.jsonc; then
-    git commit -m "chore: record the D1, Umami and Remarkbox IDs" -- "$SITE" wrangler.jsonc
+  if ! git diff --quiet HEAD -- "$SITE_CONFIG" wrangler.jsonc; then
+    git commit -m "chore: record the D1, Umami and Remarkbox IDs" -- "$SITE_CONFIG" wrangler.jsonc
   fi
   git push -u origin HEAD
   gh pr view --json url >/dev/null 2>&1 || gh pr create --base master \
     --title "feat: set up Cloudflare, Umami and Remarkbox accounts" \
-    --body "Records the account IDs created with \`scripts/setup-accounts.sh\` and turns on PR previews. None of the IDs are secret. Closes #4"
+    --body "Records the account IDs created with \`scripts/setup-accounts.sh\` and turns on PR previews. None of the IDs are secret. Part of #4, which can be closed once master has deployed."
   open_url "$(gh pr view --json url --jq .url)"
   step "Wait for Cloudflare's comment on the pull request and open its preview URL."
   until_yes "Does the preview show the site?" "If the build failed, its log is under the Worker's Deployments tab."
-  SKIPPED+=("Merge the pull request, then check that Cloudflare deploys master to https://$HOST")
+  SKIPPED+=("Merge the pull request, then check that Cloudflare deploys master to https://$HOST and close #4")
 else
-  SKIPPED+=("Commit $SITE and wrangler.jsonc, push, open a pull request and check its preview URL")
+  SKIPPED+=("Commit $SITE_CONFIG and wrangler.jsonc, push, open a pull request and check its preview URL")
 fi
 
 finish
