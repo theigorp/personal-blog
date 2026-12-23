@@ -67,12 +67,26 @@ describe.concurrent("a production build with no published Articles", () => {
   });
 });
 
+describe.concurrent("a build that isn't for production", () => {
+  it.each(["development", "test"])("fails instead of publishing drafts: NODE_ENV=%s", async (nodeEnv) => {
+    const site = await createSite({ articles: "fixtures" });
+    try {
+      await expect(site.build({ NODE_ENV: nodeEnv })).rejects.toThrow(`NODE_ENV is "${nodeEnv}"`);
+    } finally {
+      await site.remove();
+    }
+  });
+});
+
 describe.concurrent("invalid front matter", () => {
   it.each([
     ["a missing excerpt", { title: valid.title, date: valid.date, tags: valid.tags }, "excerpt"],
     ["an invalid date", { ...valid, date: "someday" }, "date"],
     ["a blank date", { ...valid, date: "" }, "date"],
     ["a date that is only a year", { ...valid, date: "2026" }, "date"],
+    ["a day that doesn't exist", { ...valid, date: "2026-02-30" }, "date"],
+    ["a month that doesn't exist", { ...valid, date: "2026-13-05" }, "date"],
+    ["an updated day that doesn't exist", { ...valid, updated: "2026-09-31" }, "updated"],
     ["a blank updated date", { ...valid, updated: "" }, "updated"],
     ["a draft value that is not true or false", { ...valid, draft: "maybe" }, "draft"],
     ["a misspelled field", { ...valid, drfat: "true" }, "drfat"],
