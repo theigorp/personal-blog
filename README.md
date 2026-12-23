@@ -58,7 +58,7 @@ The body, in markdown.
 
 Write dates as `YYYY-MM-DD`, without quotes. `updated` and `draft` are optional. An Article with `draft: true` shows up in `npm run dev` but is left out of `npm run build`.
 
-The build fails if a required field is missing, a value has the wrong type, or a field isn't one of these. Articles are listed newest first by `date`.
+The build fails if a required field is missing, a value has the wrong type, a date doesn't exist (such as `2026-02-30`), or a field isn't one of these. Articles are listed newest first by `date`.
 
 ## Deployment
 
