@@ -5,7 +5,9 @@
 - Pages read Articles only through `src/lib/articles.ts`, never through `astro:content`, because that module is what keeps drafts out of production.
 - Everything that changes about the owner or the site (identity, links, Currently values, Projects, CV, Experiments, thresholds) lives in `src/lib/site.ts` so header, footer, and pages stay in sync.
 - The design to build from is in `docs/design/`: start with its `README.md`. It is a reference snapshot, so don't edit or import it. Where it disagrees with spec issue #1, the spec wins.
-- Tests: `npm run test:unit` (content module), `npm run test:site` (output of a production build), `npm run test:browser` (Playwright). They use the fixture Articles in `tests/fixtures/`, not the real ones.
+- The Worker (`src/worker/`) runs only for `/api/*`. Endpoints go in the function passed to `createWorker`, which turns unknown paths and thrown errors into the 404 and 500 answers.
+- `src/pages/500.astro` must build to one self-contained file: no layout, stylesheet, imported script, image or web font.
+- Tests: `npm run test:unit` (content module), `npm run test:site` (output of a production build), `npm run test:worker` (the built site in the Workers runtime), `npm run test:browser` (Playwright). They use the fixture Articles in `tests/fixtures/`, not the real ones.
 
 ## Agent skills
 

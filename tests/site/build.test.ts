@@ -39,6 +39,13 @@ describe.concurrent("a production build with published Articles and a draft", ()
     expect(html).toContain("FIXTUREWORD");
   });
 
+  it("builds a 500 page that needs no other file and has no footer", async () => {
+    const html = await site.read("500.html");
+    expect(html).toContain("Something broke on my end.");
+    expect(html).not.toMatch(/<link|<img|<iframe|\ssrc=|@import|url\(|\bimport\b/i);
+    expect(html).not.toContain("<footer");
+  });
+
   it("leaves the draft out of every file", async () => {
     for (const file of await site.files()) {
       expect(file).not.toContain("draft-only");

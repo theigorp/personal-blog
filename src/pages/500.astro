@@ -1,0 +1,204 @@
+---
+// Served when everything else may be down, so the built file must not need any other file.
+import { site } from "../lib/site";
+import { THEME_STORAGE_KEY } from "../lib/theme";
+
+const showProjects = site.experiments.projectsPage && site.projects.length > 0;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Server error — {site.name}</title>
+    <script is:inline define:vars={{ key: THEME_STORAGE_KEY }}>
+      try {
+        const theme = localStorage.getItem(key);
+        if (theme === "light" || theme === "dark") document.documentElement.style.colorScheme = theme;
+      } catch {
+        // Storage is blocked: keep the system setting.
+      }
+    </script>
+    <style is:inline>
+      :root {
+        color-scheme: light dark;
+        --paper: light-dark(#f8f5ef, #191612);
+        --card: light-dark(#fffdf8, #221e19);
+        --ink: light-dark(#1f1b16, #ece4d5);
+        --muted: light-dark(#686054, #a79c8b);
+        --rule: light-dark(#e2dacb, #36302a);
+        --pen: light-dark(#2e4a7d, #9db4de);
+        --serif: "Literata", Georgia, serif;
+        --sans: "Schibsted Grotesk", system-ui, sans-serif;
+        --hand: "Nanum Pen Script", "Segoe Print", "Bradley Hand", "Chalkboard SE", cursive;
+        --mono: "JetBrains Mono", ui-monospace, monospace;
+      }
+      body { margin: 0; min-height: 100vh; overflow-x: hidden; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+      a { color: inherit; text-decoration: none; }
+      :focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; border-radius: 4px; }
+
+      header { max-width: 1040px; margin: 0 auto; padding: 0 40px; display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; white-space: nowrap; }
+      header a { display: flex; align-items: center; justify-content: center; min-width: 40px; height: 40px; margin-top: 22px; }
+      .name { font-family: var(--serif); font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+      nav { display: flex; align-items: flex-start; gap: 28px; font-size: 15px; }
+      nav a { text-decoration: underline 1px transparent; text-underline-offset: 4px; transition: text-decoration-color 200ms; }
+      nav a:hover { text-decoration-color: currentColor; }
+
+      .cord { position: relative; display: flex; justify-content: center; width: 44px; height: 84px; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+      .cord svg { display: block; overflow: visible; }
+      .hint { position: absolute; right: 40px; top: 58px; font-family: var(--hand); font-size: 22px; opacity: 0; transform: translateX(6px); transition: all 300ms ease; pointer-events: none; }
+      .cord:hover .hint, .cord:focus-visible .hint { opacity: 1; transform: none; }
+      .end { transform-origin: 8px 0; animation: dangle 3.4s ease-in-out infinite; }
+      .spark { opacity: 0; animation: spark 4.6s steps(1) infinite; }
+      .zapped .end { animation: jolt 520ms ease-out, dangle 3.4s 520ms ease-in-out infinite; }
+      .zapped .spark { animation: zap 520ms steps(1), spark 4.6s 520ms steps(1) infinite; }
+      @keyframes dangle { 0%, 100% { transform: rotate(3deg); } 50% { transform: rotate(-3deg); } }
+      @keyframes jolt { 20% { transform: rotate(16deg); } 45% { transform: rotate(-10deg); } 70% { transform: rotate(5deg); } }
+      @keyframes spark { 0%, 80%, 83%, 86%, 100% { opacity: 0; } 81%, 84% { opacity: 1; } }
+      @keyframes zap { 0%, 40% { opacity: 1; } 20%, 60%, 100% { opacity: 0; } }
+
+      main { max-width: 680px; margin: 0 auto; padding: 96px 24px 140px; }
+      .sign { width: 300px; max-width: 100%; margin: 0 auto; transform: rotate(-1deg); transform-origin: 50% 6px; animation: settle 2.6s cubic-bezier(0.3, 0.6, 0.4, 1); -webkit-tap-highlight-color: transparent; }
+      .sign.nudged { animation: nudge 1.8s cubic-bezier(0.3, 0.6, 0.4, 1); }
+      @keyframes settle { 0% { transform: rotate(5deg); } 22% { transform: rotate(-3.4deg); } 44% { transform: rotate(2deg); } 66% { transform: rotate(-1.6deg); } 84% { transform: rotate(-0.6deg); } }
+      @keyframes nudge { 20% { transform: rotate(2.2deg); } 45% { transform: rotate(-2.2deg); } 70% { transform: rotate(0.2deg); } }
+      .string { position: relative; z-index: 1; display: block; width: 100%; height: auto; overflow: visible; }
+      .card { position: relative; margin-top: -12px; padding: 34px 28px 26px; background: var(--card); border: 1px solid var(--rule); border-radius: 3px; box-shadow: 0 1px 0 var(--rule), 0 14px 28px -18px rgb(0 0 0 / 0.35); text-align: center; }
+      .hole { position: absolute; top: 8px; width: 7px; height: 7px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 1px 1px rgb(0 0 0 / 0.25); }
+      h1 { margin: 0; font-family: var(--hand); font-weight: 400; font-size: 62px; line-height: 1; letter-spacing: 0.01em; }
+      h1 > span { display: block; }
+      /* Room for the correction above the 5: fallback fonts are taller than Nanum Pen Script. */
+      h1 > span + span { margin-top: 24px; }
+      .fix { position: relative; display: inline-block; margin: 0 0.08em; }
+      .fix s { position: relative; display: inline-block; text-decoration: none; }
+      .fix s svg { position: absolute; left: -30%; top: 12%; width: 160%; height: 70%; overflow: visible; }
+      .fix ins { position: absolute; left: 50%; top: -0.7em; font-size: 0.74em; color: var(--pen); text-decoration: none; transform: translateX(-38%) rotate(-7deg); }
+      .code { position: absolute; right: 12px; bottom: 9px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; color: var(--muted); }
+      .message { margin: 56px auto 0; max-width: 30ch; text-align: center; text-wrap: balance; font-family: var(--serif); font-size: 18px; line-height: 1.6; color: var(--muted); }
+
+      @media (max-width: 760px) {
+        header { padding: 0 16px; gap: 12px; }
+        nav { gap: 12px; }
+        .name { font-size: 18px; }
+      }
+      @media (max-width: 400px) {
+        header { gap: 8px; }
+        nav { gap: 6px; font-size: 14px; }
+        .name { font-size: 16px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * { animation: none !important; transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="name" href="/">{site.name}</a>
+      <nav aria-label="Main">
+        <a href="/writing/">Writing</a>
+        {showProjects && <a href="/projects">Projects</a>}
+        <a href="/about">About</a>
+        <button type="button" class="cord" data-testid="cord" aria-label="The lamp cord is broken">
+          <span class="hint" aria-hidden="true">don’t bother</span>
+          <svg width="16" height="72" viewBox="0 0 16 72" fill="none" stroke="currentColor" aria-hidden="true">
+            <path d="M8 -120V0" stroke-width="1.2" stroke-dasharray="2 2.5"></path>
+            <g class="end">
+              <path d="M8 0V30" stroke-width="1.2" stroke-dasharray="2 2.5"></path>
+              <path d="M8 30l-3 4M8 30v5M8 30l3 4" stroke-width="1.1" stroke-linecap="round"></path>
+              <path
+                class="spark"
+                d="M8 38v5M3 36l-3 3M13 36l3 3M2 42l-4 1M14 42l4 1"
+                stroke="#e0a93a"
+                stroke-width="1.4"
+                stroke-linecap="round"></path>
+            </g>
+          </svg>
+        </button>
+      </nav>
+    </header>
+    <main>
+      <div class="sign" data-testid="card">
+        <svg class="string" viewBox="0 0 300 76" fill="none" aria-hidden="true">
+          <path d="M150 6L44 75.5M150 6l106 69.5" stroke="var(--muted)" stroke-linecap="round"></path>
+          <circle cx="150" cy="6" r="3.2" fill="var(--muted)"></circle>
+        </svg>
+        <div class="card">
+          <span class="hole" style="left: 40.5px"></span>
+          <span class="hole" style="right: 40.5px"></span>
+          <h1 aria-label="Back in ten minutes">
+            <span>Back in</span>
+            <span>
+              <span class="fix"
+                ><s
+                  >5<svg
+                    viewBox="0 0 40 20"
+                    preserveAspectRatio="none"
+                    fill="none"
+                    stroke="var(--pen)"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    ><path
+                      d="M2 14C8 4 12 18 18 9S28 3 30 12S36 16 39 6"
+                      stroke-width="2.2"
+                      vector-effect="non-scaling-stroke"></path><path
+                      d="M3 9C12 13 22 6 38 11"
+                      stroke-width="2"
+                      vector-effect="non-scaling-stroke"></path></svg
+                  ></s
+                ><ins>10</ins></span
+              > min
+            </span>
+          </h1>
+          <span class="code">500</span>
+        </div>
+      </div>
+      <p class="message">Something broke on my end. I’m on it.</p>
+    </main>
+    <script is:inline>
+      function replay(element, className) {
+        element.classList.remove(className);
+        // Forces a reflow; without it the browser doesn't restart the animation.
+        void element.offsetWidth;
+        element.classList.add(className);
+      }
+
+      const sign = document.querySelector(".sign");
+      let lastNudge = -Infinity;
+      function nudge() {
+        if (performance.now() - lastNudge < 1200) return;
+        lastNudge = performance.now();
+        replay(sign, "nudged");
+      }
+      sign.addEventListener("pointerenter", nudge);
+      sign.addEventListener("click", nudge);
+
+      let audio;
+      function fizz() {
+        if (!window.AudioContext) return;
+        audio ??= new AudioContext();
+        audio.resume();
+        const length = Math.floor(audio.sampleRate * 0.16);
+        const buffer = audio.createBuffer(1, length, audio.sampleRate);
+        const samples = buffer.getChannelData(0);
+        for (let i = 0; i < length; i++) {
+          samples[i] = (Math.random() * 2 - 1) * (Math.random() < 0.08 ? 1 : 0.1) * (1 - i / length);
+        }
+        const source = new AudioBufferSourceNode(audio, { buffer });
+        const filter = new BiquadFilterNode(audio, { type: "highpass", frequency: 2500 });
+        const volume = new GainNode(audio, { gain: 0.45 });
+        source.connect(filter).connect(volume).connect(audio.destination);
+        source.start();
+      }
+
+      const cord = document.querySelector(".cord");
+      cord.addEventListener("click", () => {
+        replay(cord, "zapped");
+        cord.querySelector(".hint").textContent = "still broken";
+        fizz();
+      });
+    </script>
+  </body>
+</html>

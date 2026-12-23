@@ -1,4 +1,3 @@
-// Serves a temporary copy of the site with the fixture Articles: `node serve.ts <preview|dev> <port>`.
 // Uses Astro's JS API because the CLI moves its servers to the background when an AI agent runs it.
 import { rmSync } from "node:fs";
 import { dev, preview } from "astro";

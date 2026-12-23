@@ -15,10 +15,11 @@ A personal blog about building SaaS products and the craft of software engineeri
 | `npm run dev`     | Start the dev server at `http://localhost:4321`    |
 | `npm run build`   | Build the static site into `dist/`                 |
 | `npm run preview` | Serve the built `dist/` locally                    |
+| `npm run preview:worker` | Build, then serve the site in the Cloudflare Workers runtime |
 | `npm run check`   | Type-check `.astro` and `.ts` files (`astro check`) |
-| `npm test`        | Run all tests: unit, built site and browser        |
+| `npm test`        | Run all tests: unit, built site, Worker and browser        |
 
-The browser tests need Chromium once: `npx playwright install chromium`. To run one group, use `npm run test:unit`, `npm run test:site` or `npm run test:browser`.
+The browser tests need Chromium once: `npx playwright install chromium`. To run one group, use `npm run test:unit`, `npm run test:site`, `npm run test:worker` or `npm run test:browser`.
 
 ## Project layout
 
@@ -29,9 +30,11 @@ src/
 ├── layouts/             # Page shells (BaseLayout.astro)
 ├── lib/
 │   ├── articles.ts      # The only way pages read Articles
-│   └── site.ts          # Site config: identity, links, Experiments and more
-└── pages/               # Routes: /, /writing/, /writing/<slug>, 404
-tests/                   # Unit, built-site and browser tests, with fixture Articles
+│   ├── site.ts          # Site config: identity, links, Experiments and more
+│   └── theme.ts         # Where the reader's Theme choice is stored
+├── pages/               # Routes: /, /writing/, /writing/<slug>, 404, 500
+└── worker/              # The Cloudflare Worker: answers /api/* only
+tests/                   # Unit, built-site, Worker and browser tests, with fixture Articles
 docs/                    # Decisions (adr), design snapshot, agent instructions
 public/                  # Static files served as-is (favicon, robots.txt)
 ```
@@ -59,7 +62,9 @@ The build fails if a required field is missing, a value has the wrong type, or a
 
 ## Deployment
 
-`npm run build` produces a fully static site in `dist/`. It will be hosted on Cloudflare Workers; see [ADR 0001](docs/adr/0001-static-site-with-edge-api-on-workers.md).
+The site runs on Cloudflare Workers, configured in `wrangler.jsonc`. `npm run build` produces static files in `dist/`, which are served without running any code; only `/api/*` reaches the Worker in `src/worker/`. If the Worker fails, a browser gets the 500 page and other clients get a JSON error. See [ADR 0001](docs/adr/0001-static-site-with-edge-api-on-workers.md).
+
+To deploy by hand, run `npm run build`, then `npx wrangler deploy`.
 
 ## License
 
