@@ -11,7 +11,7 @@ const articlesDir = "src/content/articles";
 
 export interface TestSite {
   root: string;
-  build(): Promise<void>;
+  build(env?: Record<string, string>): Promise<void>;
   files(): Promise<string[]>;
   read(file: string): Promise<string>;
   remove(): Promise<void>;
@@ -40,13 +40,13 @@ export async function createSite({
 
   return {
     root,
-    async build() {
+    async build(extraEnv = {}) {
       // Vitest exports these, and Astro would read them as a request for a development build.
       const { NODE_ENV, PROD, DEV, MODE, ...env } = process.env;
       try {
         await run(process.execPath, [join(repo, "node_modules/astro/bin/astro.mjs"), "build", "--root", root], {
           cwd: root,
-          env: { ...env, ASTRO_TELEMETRY_DISABLED: "1" },
+          env: { ...env, ASTRO_TELEMETRY_DISABLED: "1", ...extraEnv },
         });
       } catch (error) {
         const { code, signal, stdout, stderr } = error as ExecFileException;

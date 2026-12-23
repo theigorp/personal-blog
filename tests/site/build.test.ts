@@ -67,6 +67,17 @@ describe.concurrent("a production build with no published Articles", () => {
   });
 });
 
+describe.concurrent("a build that isn't for production", () => {
+  it.each(["development", "test"])("fails instead of publishing drafts: NODE_ENV=%s", async (nodeEnv) => {
+    const site = await createSite({ articles: "fixtures" });
+    try {
+      await expect(site.build({ NODE_ENV: nodeEnv })).rejects.toThrow(`NODE_ENV is "${nodeEnv}"`);
+    } finally {
+      await site.remove();
+    }
+  });
+});
+
 describe.concurrent("invalid front matter", () => {
   it.each([
     ["a missing excerpt", { title: valid.title, date: valid.date, tags: valid.tags }, "excerpt"],
