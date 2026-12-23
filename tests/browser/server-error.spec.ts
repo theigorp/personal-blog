@@ -6,7 +6,6 @@ const darkPaper = "rgb(25, 22, 18)";
 const card = (page: Page) => page.getByTestId("card");
 const cord = (page: Page) => page.getByRole("button", { name: "The lamp cord is broken" });
 
-/** How many animations are running on an element or inside it: `once` ones that end, and `looping` ones. */
 const animations = (page: Page, testId: string) =>
   page.getByTestId(testId).evaluate((element) => {
     const running = element

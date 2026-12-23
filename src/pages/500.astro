@@ -1,6 +1,5 @@
 ---
-// Served when everything else may be down, so the built file must not need any other file:
-// styles and scripts are `is:inline`, fonts are used only if installed, and there is no shared layout.
+// Served when everything else may be down, so the built file must not need any other file.
 import { site } from "../lib/site";
 import { THEME_STORAGE_KEY } from "../lib/theme";
 
@@ -159,9 +158,9 @@ const showProjects = site.experiments.projectsPage && site.projects.length > 0;
       <p class="message">Something broke on my end. I’m on it.</p>
     </main>
     <script is:inline>
-      // Plays an element's one-off animation from the start, even if it is still running.
       function replay(element, className) {
         element.classList.remove(className);
+        // Forces a reflow; without it the browser doesn't restart the animation.
         void element.offsetWidth;
         element.classList.add(className);
       }

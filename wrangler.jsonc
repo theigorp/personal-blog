@@ -7,7 +7,6 @@
     "directory": "dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    // Every other path is served as a static file, without running the Worker.
     "run_worker_first": ["/api/*"]
   }
 }

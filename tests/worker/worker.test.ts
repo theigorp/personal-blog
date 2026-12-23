@@ -13,7 +13,6 @@ beforeAll(async () => {
 });
 afterAll(() => site?.remove());
 
-/** Serves the built site with the real Wrangler config, optionally with another Worker as its code. */
 async function serve(main = join(site.root, "src/worker/index.ts")): Promise<TestHarness> {
   const { rawConfig } = experimental_readRawConfig({ config: resolve("wrangler.jsonc") });
   const assets = { ...rawConfig.assets, directory: join(site.root, "dist") };
