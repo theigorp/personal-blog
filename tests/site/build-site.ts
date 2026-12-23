@@ -11,18 +11,13 @@ const articlesDir = "src/content/articles";
 
 export interface TestSite {
   root: string;
-  /** Runs the production build; rejects with the build output if it fails. */
   build(): Promise<void>;
-  /** Paths of all built files, relative to `dist/`, sorted. */
   files(): Promise<string[]>;
   read(file: string): Promise<string>;
   remove(): Promise<void>;
 }
 
-/**
- * Copies the real site to a temporary folder, so a test can change its content without touching the repo.
- * Its Articles are replaced by the fixture ones or by none; `extra` adds Articles by filename.
- */
+// Works on a copy, so a test can change the content without touching the repo.
 export async function createSite({
   articles,
   extra = {},

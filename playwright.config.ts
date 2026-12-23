@@ -5,7 +5,6 @@ const devSite = "http://localhost:4332";
 // Lets the servers delete their temporary copy of the site.
 const gracefulShutdown = { signal: "SIGTERM", timeout: 5_000 } as const;
 
-// Runs against the fixture Articles: once as the production build, once as the dev server.
 export default defineConfig({
   testDir: "./tests/browser",
   forbidOnly: !!process.env.CI,
