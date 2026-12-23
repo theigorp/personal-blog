@@ -44,6 +44,11 @@ interface SiteConfig {
   privacyLastUpdated: string;
   /** Empty until the Umami site exists; analytics stays off while it is. */
   umamiWebsiteId: string;
+  /**
+   * Public ID of the Remarkbox namespace. Remarkbox ties it to one exact hostname:
+   * the workers.dev one until launch, then igorpavkovic.com, which needs its own.
+   */
+  remarkboxOwnerKey: string;
 }
 
 export const site: SiteConfig = {
@@ -72,4 +77,5 @@ export const site: SiteConfig = {
   minViewsToShow: 50,
   privacyLastUpdated: "2026-12-08",
   umamiWebsiteId: "",
+  remarkboxOwnerKey: "",
 };

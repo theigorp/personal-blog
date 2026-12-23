@@ -4,7 +4,7 @@ A personal blog about building SaaS products and the craft of software engineeri
 
 ## Requirements
 
-- Node.js (a current LTS or newer)
+- Node.js 26 (the version in `.nvmrc`, also used by CI and Cloudflare)
 - npm
 
 ## Commands
@@ -34,6 +34,7 @@ src/
 │   └── theme.ts         # Where the reader's Theme choice is stored
 ├── pages/               # Routes: /, /writing/, /writing/<slug>, 404, 500
 └── worker/              # The Cloudflare Worker: answers /api/* only
+scripts/                 # Step-by-step account setup, run by hand
 tests/                   # Unit, built-site, Worker and browser tests, with fixture Articles
 docs/                    # Decisions (adr), design snapshot, agent instructions
 public/                  # Static files served as-is (favicon, robots.txt)
@@ -64,7 +65,11 @@ The build fails if a required field is missing, a value has the wrong type, a da
 
 The site runs on Cloudflare Workers, configured in `wrangler.jsonc`. `npm run build` produces static files in `dist/`, which are served without running any code; only `/api/*` reaches the Worker in `src/worker/`. If the Worker fails, a browser gets the 500 page and other clients get a JSON error. See [ADR 0001](docs/adr/0001-static-site-with-edge-api-on-workers.md).
 
-To deploy by hand, run `npm run build`, then `npx wrangler deploy`.
+Cloudflare Workers Builds deploys `master` to production and gives every pull request a preview URL. To deploy by hand, run `npm run build`, then `npx wrangler deploy`.
+
+Previews use only what is in the `previews` block of `wrangler.jsonc`, so a new binding has to be added there too.
+
+`scripts/setup-accounts.sh` walks through creating the Cloudflare, Umami and Remarkbox accounts and saves their public IDs. It can be run again safely.
 
 ## License
 
