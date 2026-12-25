@@ -18,6 +18,7 @@ const pageTitle = title ? `${title} — ${site.name}` : site.title;
     <link rel="icon" href="/favicon.ico" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    {site.remarkboxOwnerKey && <meta name="remarkbox-verify" content={site.remarkboxOwnerKey} />}
   </head>
   <body>
     <header>
