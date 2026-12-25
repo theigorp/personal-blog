@@ -1,4 +1,5 @@
 ---
+import { ariaCurrent } from "../lib/current-page";
 import { site } from "../lib/site";
 
 const links = [
@@ -13,7 +14,7 @@ const links = [
 <footer>
   <span>© {new Date().getFullYear()} {site.name}</span>
   <div class="links">
-    {links.map(({ text, href }) => <a href={href}>{text}</a>)}
+    {links.map(({ text, href }) => <a href={href} aria-current={ariaCurrent(href, Astro.url)}>{text}</a>)}
   </div>
 </footer>
 
@@ -33,5 +34,8 @@ const links = [
     display: flex;
     flex-wrap: wrap;
     gap: 0 22px;
+  }
+  a[aria-current] {
+    color: var(--ink);
   }
 </style>

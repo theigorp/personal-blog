@@ -32,6 +32,7 @@ src/
 ├── lib/
 │   ├── articles.ts      # The only way pages read Articles
 │   ├── site.ts          # Site config: identity, links, Experiments and more
+│   ├── current-page.ts  # Marks links to the page they are on
 │   ├── theme.ts         # The current Theme, and storing the reader's choice
 │   └── pull-chain-sound.ts # The Lamp cord's click
 ├── pages/               # Routes: /, /writing/, /writing/<slug>, 404, 500

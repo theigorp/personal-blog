@@ -79,7 +79,8 @@ body > footer a {
   text-underline-offset: 4px;
 }
 
-a:hover {
+a:hover,
+a[aria-current] {
   text-decoration-color: currentColor;
 }
 

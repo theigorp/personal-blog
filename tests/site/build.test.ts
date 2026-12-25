@@ -1,3 +1,5 @@
+import { writeFile } from "node:fs/promises";
+import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createSite, type TestSite } from "./build-site";
 
@@ -69,6 +71,25 @@ describe.concurrent("a production build with published Articles and a draft", ()
       expect(await site.read(file), file).not.toMatch(/unfinished|Not ready yet|Secret/i);
     }
   });
+});
+
+it("marks only the link to the page itself as current", async () => {
+  const site = await createSite({ articles: "fixtures" });
+  try {
+    // Stand-ins, so this doesn't depend on which pages exist or what they contain.
+    const page = '---\nimport BaseLayout from "../layouts/BaseLayout.astro";\n---\n\n<BaseLayout />\n';
+    for (const name of ["about", "privacy"]) await writeFile(join(site.root, `src/pages/${name}.astro`), page);
+    await site.build();
+    const current = async (file: string) =>
+      [...(await site.read(file)).matchAll(/<a[^>]*aria-current="page"[^>]*>([^<]+)</g)].map(([, text]) => text);
+    expect(await current("writing/index.html")).toEqual(["Writing"]);
+    expect(await current("about.html")).toEqual(["About"]);
+    expect(await current("privacy.html")).toEqual(["Privacy"]);
+    expect(await current("writing/spring.html")).toEqual([]);
+    expect(await current("index.html")).toEqual([]);
+  } finally {
+    await site.remove();
+  }
 });
 
 describe.concurrent("a production build with no published Articles", () => {

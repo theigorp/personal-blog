@@ -171,6 +171,20 @@ test("nothing moves by itself under reduced motion", async ({ page }) => {
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
 });
 
+test("only the current page's link is marked and underlined", async ({ page }) => {
+  const writing = page.getByRole("navigation").getByRole("link", { name: "Writing" });
+  const marked = page.locator("[aria-current]");
+  await page.goto("/writing/");
+  await expect(marked).toHaveCount(1);
+  await expect(writing).toHaveAttribute("aria-current", "page");
+  await expect(writing).toHaveCSS("text-decoration-color", "rgb(31, 27, 22)");
+  for (const path of ["/", "/writing/spring"]) {
+    await page.goto(path);
+    await expect(writing).toHaveCSS("text-decoration-color", "rgba(0, 0, 0, 0)");
+    await expect(marked).toHaveCount(0);
+  }
+});
+
 test("keyboard focus is visible on every link and on the cord", async ({ page }) => {
   await page.goto("/");
   const count = await page.locator("a, button").count();
@@ -202,25 +216,40 @@ test("every font comes from this site", async ({ page, baseURL }) => {
 test.describe("on a phone", () => {
   test.use({ viewport: { width: 360, height: 740 }, hasTouch: true });
 
-  test("the header stays on one line, even with a Projects link", async ({ page }) => {
-    await page.goto("/");
-    // The site has no Projects yet, so the link is added here.
-    await page.getByRole("navigation").getByRole("link", { name: "Writing" }).evaluate((writing) => {
-      const projects = writing.cloneNode() as HTMLElement;
-      projects.textContent = "Projects";
-      writing.after(projects);
+  for (const width of [320, 360]) {
+    test(`the header fits a ${width}px screen, even with a Projects link`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 740 });
+      await page.goto("/");
+      // The site has no Projects yet, so the link is added here.
+      await page.getByRole("navigation").getByRole("link", { name: "Writing" }).evaluate((writing) => {
+        const projects = writing.cloneNode() as HTMLElement;
+        projects.textContent = "Projects";
+        writing.after(projects);
+      });
+      await page.evaluate(() => document.fonts.ready);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      const controls = await page
+        .getByRole("banner")
+        .locator("a, button")
+        .evaluateAll((elements) =>
+          elements.map((element) => {
+            const { top, bottom, left, right } = element.getBoundingClientRect();
+            if (element.matches("button")) return { top, bottom, left, right };
+            // Text can stick out of its link's box, so its own edges count.
+            const range = document.createRange();
+            range.selectNodeContents(element);
+            const text = range.getBoundingClientRect();
+            return { top, bottom, left: Math.min(left, text.left), right: Math.max(right, text.right) };
+          }),
+        );
+      expect(controls).toHaveLength(5);
+      expect(new Set(controls.slice(0, 4).map(({ top }) => top)).size).toBe(1);
+      expect(controls[4].top).toBeLessThan(controls[0].bottom);
+      expect(controls[0].left).toBeGreaterThanOrEqual(16);
+      controls.slice(1).forEach(({ left }, i) => expect(left).toBeGreaterThanOrEqual(controls[i].right));
+      expect(controls[4].right).toBeLessThanOrEqual(width);
     });
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
-    const boxes = await page
-      .getByRole("banner")
-      .locator("a, button")
-      .evaluateAll((controls) => controls.map((control) => control.getBoundingClientRect().toJSON() as DOMRect));
-    expect(boxes).toHaveLength(5);
-    expect(new Set(boxes.slice(0, 4).map((box) => box.top)).size).toBe(1);
-    expect(boxes[4].top).toBeLessThan(boxes[0].bottom);
-    boxes.slice(1).forEach((box, i) => expect(box.left).toBeGreaterThanOrEqual(boxes[i].right));
-    expect(boxes[4].right).toBeLessThanOrEqual(360);
-  });
+  }
 
   test("header and footer controls are at least 40px in both directions", async ({ page }) => {
     await page.goto("/");
