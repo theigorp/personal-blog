@@ -76,6 +76,6 @@ export const site: SiteConfig = {
   },
   minViewsToShow: 50,
   privacyLastUpdated: "2026-12-08",
-  umamiWebsiteId: "",
-  remarkboxOwnerKey: "",
+  umamiWebsiteId: "ff9a8ef4-785d-4132-9c1b-44035f0f51bf",
+  remarkboxOwnerKey: "dc8a9cda-2f28-4e03-859b-f8bd08c6c3ce",
 };
