@@ -106,6 +106,8 @@
 
   lamp.addEventListener("pointermove", (event) => {
     if (!drag || !event.isPrimary) return;
+    // A context menu can swallow the pointerup.
+    if (event.buttons === 0) return release(event);
     const distance = Math.max(0, Math.min(MAX_DISTANCE, event.clientY - drag.startY));
     lamp.style.setProperty("--pull", `${distance}px`);
     if (distance >= SWITCH_DISTANCE && !drag.switched) {
@@ -116,10 +118,10 @@
 
   function release(event: PointerEvent) {
     if (!event.isPrimary) return;
+    if (drag?.switched) resumePullChain();
     drag = undefined;
     lamp.classList.remove("dragging");
     lamp.style.removeProperty("--pull");
-    resumePullChain();
   }
   lamp.addEventListener("pointerup", release);
   lamp.addEventListener("pointercancel", release);

@@ -32,8 +32,8 @@ src/
 ├── lib/
 │   ├── articles.ts      # The only way pages read Articles
 │   ├── site.ts          # Site config: identity, links, Experiments and more
-│   ├── theme.ts         # Reads, switches and stores the reader's Theme
-│   └── pull-chain-sound.ts
+│   ├── theme.ts         # The current Theme, and storing the reader's choice
+│   └── pull-chain-sound.ts # The Lamp cord's click
 ├── pages/               # Routes: /, /writing/, /writing/<slug>, 404, 500
 ├── styles/global.css    # Colours, fonts and base styles for both Themes
 └── worker/              # The Cloudflare Worker: answers /api/* only

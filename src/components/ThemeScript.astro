@@ -14,5 +14,10 @@ import { THEME_STORAGE_KEY } from "../lib/theme";
   }
   applyStoredTheme();
   // The Back button can restore a page as it was before the reader switched the Theme elsewhere.
-  addEventListener("pageshow", applyStoredTheme);
+  addEventListener("pageshow", () => {
+    applyStoredTheme();
+    for (const animation of document.getAnimations()) {
+      if (animation instanceof CSSTransition) animation.finish();
+    }
+  });
 </script>

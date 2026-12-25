@@ -112,6 +112,26 @@ test("the choice lasts across pages, visits and the Back button", async ({ page,
   await expectPaper(nextVisit, darkPaper);
 });
 
+test("a page restored by the Back button shows the stored Theme at once, without fading to it", async ({ page }) => {
+  await page.goto("/");
+  // Playwright's browser reloads on Back, so the restore is simulated.
+  const paper = await page.evaluate(() => {
+    localStorage.setItem("theme", "dark");
+    dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }));
+    return getComputedStyle(document.body).backgroundColor;
+  });
+  expect(paper).toBe(darkPaper);
+});
+
+test("the header and footer line up with the 500 page's header on a wide screen", async ({ page }) => {
+  const nameLeft = async () => (await page.getByRole("link", { name: "Igor Pavkovic" }).boundingBox())!.x;
+  await page.goto("/500");
+  const left = await nameLeft();
+  await page.goto("/");
+  expect(await nameLeft()).toBe(left);
+  expect((await page.getByText("©").boundingBox())!.x).toBe(left);
+});
+
 test("the Theme still switches when storage is blocked", async ({ page }) => {
   await page.addInitScript(() => {
     Object.defineProperty(window, "localStorage", {
