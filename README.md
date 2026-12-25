@@ -34,7 +34,6 @@ src/
 │   └── theme.ts         # Where the reader's Theme choice is stored
 ├── pages/               # Routes: /, /writing/, /writing/<slug>, 404, 500
 └── worker/              # The Cloudflare Worker: answers /api/* only
-scripts/                 # Step-by-step account setup, run by hand
 tests/                   # Unit, built-site, Worker and browser tests, with fixture Articles
 docs/                    # Decisions (adr), design snapshot, agent instructions
 public/                  # Static files served as-is (favicon, robots.txt)
@@ -68,8 +67,6 @@ The site runs on Cloudflare Workers, configured in `wrangler.jsonc`. `npm run bu
 Cloudflare Workers Builds deploys `master` to production and gives every pull request a preview URL. To deploy by hand, run `npm run build`, then `npx wrangler deploy`.
 
 Previews use only what is in the `previews` block of `wrangler.jsonc`, so a new binding has to be added there too.
-
-`scripts/setup-accounts.sh` walks through creating the Cloudflare, Umami and Remarkbox accounts and saves their public IDs. It can be run again safely.
 
 ## License
 

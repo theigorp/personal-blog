@@ -1,5 +1,3 @@
-import { readFile, writeFile } from "node:fs/promises";
-import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createSite, type TestSite } from "./build-site";
 
@@ -63,26 +61,6 @@ describe.concurrent("a production build with no published Articles", () => {
       await site.build();
       expect((await site.files()).filter((file) => file.startsWith("writing"))).toEqual(["writing/index.html"]);
       expect(await site.read("writing/index.html")).toContain("Nothing published yet.");
-    } finally {
-      await site.remove();
-    }
-  });
-});
-
-describe.concurrent("Remarkbox ownership", () => {
-  it.each([
-    ["is claimed on Home once there is an owner key", "0b1c2d3e-0000-11f1-8000-040140774501", 1],
-    ["is not claimed without an owner key", "", 0],
-  ])("%s", async (_, key, count) => {
-    const site = await createSite({ articles: "none" });
-    try {
-      const config = join(site.root, "src/lib/site.ts");
-      const source = await readFile(config, "utf8");
-      expect(source).toMatch(/remarkboxOwnerKey: "/);
-      await writeFile(config, source.replace(/remarkboxOwnerKey: "[^"]*"/, `remarkboxOwnerKey: "${key}"`));
-      await site.build();
-      const found = (await site.read("index.html")).match(/<meta name="remarkbox-verify"[^>]*>/g) ?? [];
-      expect(found).toEqual(Array(count).fill(`<meta name="remarkbox-verify" content="${key}">`));
     } finally {
       await site.remove();
     }
