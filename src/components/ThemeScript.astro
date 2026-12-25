@@ -1,0 +1,18 @@
+---
+// Belongs in <head>: it blocks rendering, so the first paint already has the right Theme.
+import { THEME_STORAGE_KEY } from "../lib/theme";
+---
+
+<script is:inline define:vars={{ key: THEME_STORAGE_KEY }}>
+  function applyStoredTheme() {
+    try {
+      const theme = localStorage.getItem(key);
+      if (theme === "light" || theme === "dark") document.documentElement.style.colorScheme = theme;
+    } catch {
+      // Storage is blocked: keep the system setting.
+    }
+  }
+  applyStoredTheme();
+  // The Back button can restore a page as it was before the reader switched the Theme elsewhere.
+  addEventListener("pageshow", applyStoredTheme);
+</script>

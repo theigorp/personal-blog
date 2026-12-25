@@ -1,0 +1,46 @@
+---
+import { site } from "../lib/site";
+
+const links = [
+  { text: "LinkedIn", href: site.links.linkedin },
+  { text: "GitHub", href: site.links.github },
+  { text: "CV", href: "/about#cv" },
+  { text: "Privacy", href: "/privacy" },
+  { text: "RSS", href: "/rss.xml" },
+];
+---
+
+<footer>
+  <span>© {new Date().getFullYear()} {site.name}</span>
+  <div class="links">
+    {links.map(({ text, href }) => <a href={href}>{text}</a>)}
+  </div>
+</footer>
+
+<style>
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding-block: 21px 45px;
+    border-top: 1px solid var(--rule);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 22px;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+  }
+</style>

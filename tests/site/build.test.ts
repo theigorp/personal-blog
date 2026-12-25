@@ -46,6 +46,23 @@ describe.concurrent("a production build with published Articles and a draft", ()
     expect(html).not.toContain("<footer");
   });
 
+  it("has the same footer on every page except the 500 page", async () => {
+    const pages = (await site.files()).filter((file) => file.endsWith(".html") && file !== "500.html");
+    expect(pages).toContain("404.html");
+    for (const page of pages) {
+      const footer = (await site.read(page)).match(/<footer[\s\S]*<\/footer>/)?.[0] ?? "";
+      expect(footer, page).toContain(`© ${new Date().getFullYear()} Igor Pavkovic`);
+      const links = [...footer.matchAll(/<a[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(([, href, text]) => [text, href]);
+      expect(links, page).toEqual([
+        ["LinkedIn", "https://www.linkedin.com/in/theigorp"],
+        ["GitHub", "https://github.com/theigorp"],
+        ["CV", "/about#cv"],
+        ["Privacy", "/privacy"],
+        ["RSS", "/rss.xml"],
+      ]);
+    }
+  });
+
   it("leaves the draft out of every file", async () => {
     for (const file of await site.files()) {
       expect(file).not.toContain("draft-only");

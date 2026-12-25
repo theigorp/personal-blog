@@ -1,9 +1,7 @@
 ---
 // Served when everything else may be down, so the built file must not need any other file.
-import { site } from "../lib/site";
-import { THEME_STORAGE_KEY } from "../lib/theme";
-
-const showProjects = site.experiments.projectsPage && site.projects.length > 0;
+import ThemeScript from "../components/ThemeScript.astro";
+import { hasProjectsPage, site } from "../lib/site";
 ---
 
 <!doctype html>
@@ -13,14 +11,7 @@ const showProjects = site.experiments.projectsPage && site.projects.length > 0;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <title>Server error — {site.name}</title>
-    <script is:inline define:vars={{ key: THEME_STORAGE_KEY }}>
-      try {
-        const theme = localStorage.getItem(key);
-        if (theme === "light" || theme === "dark") document.documentElement.style.colorScheme = theme;
-      } catch {
-        // Storage is blocked: keep the system setting.
-      }
-    </script>
+    <ThemeScript />
     <style is:inline>
       :root {
         color-scheme: light dark;
@@ -98,7 +89,7 @@ const showProjects = site.experiments.projectsPage && site.projects.length > 0;
       <a class="name" href="/">{site.name}</a>
       <nav aria-label="Main">
         <a href="/writing/">Writing</a>
-        {showProjects && <a href="/projects">Projects</a>}
+        {hasProjectsPage && <a href="/projects">Projects</a>}
         <a href="/about">About</a>
         <button type="button" class="cord" data-testid="cord" aria-label="The lamp cord is broken">
           <span class="hint" aria-hidden="true">don’t bother</span>
