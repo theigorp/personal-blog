@@ -7,6 +7,7 @@ const gracefulShutdown = { signal: "SIGTERM", timeout: 5_000 } as const;
 
 export default defineConfig({
   testDir: "./tests/browser",
+  fullyParallel: true,
   forbidOnly: !!process.env.CI,
   projects: [
     { name: "built", testIgnore: "dev.spec.ts", use: { ...devices["Desktop Chrome"], baseURL: builtSite } },

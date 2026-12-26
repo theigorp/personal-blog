@@ -25,14 +25,18 @@ The browser tests need Chromium once: `npx playwright install chromium`. To run 
 
 ```text
 src/
+├── components/          # Header, footer, Lamp cord, Theme script
 ├── content/articles/    # Articles, one markdown file each
 ├── content.config.ts    # The `articles` collection and its front matter schema
 ├── layouts/             # Page shells (BaseLayout.astro)
 ├── lib/
 │   ├── articles.ts      # The only way pages read Articles
 │   ├── site.ts          # Site config: identity, links, Experiments and more
-│   └── theme.ts         # Where the reader's Theme choice is stored
+│   ├── current-page.ts  # Marks links to the page they are on
+│   ├── theme.ts         # The current Theme, and storing the reader's choice
+│   └── pull-chain-sound.ts # The Lamp cord's click
 ├── pages/               # Routes: /, /writing/, /writing/<slug>, 404, 500
+├── styles/global.css    # Colours, fonts and base styles for both Themes
 └── worker/              # The Cloudflare Worker: answers /api/* only
 tests/                   # Unit, built-site, Worker and browser tests, with fixture Articles
 docs/                    # Decisions (adr), design snapshot, agent instructions

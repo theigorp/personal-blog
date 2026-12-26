@@ -1,0 +1,73 @@
+---
+import LampCord from "./LampCord.astro";
+import { ariaCurrent } from "../lib/current-page";
+import { hasProjectsPage, site } from "../lib/site";
+
+const links = [
+  { text: "Writing", href: "/writing/" },
+  ...(hasProjectsPage ? [{ text: "Projects", href: "/projects" }] : []),
+  { text: "About", href: "/about" },
+];
+---
+
+<header>
+  <a class="name" href="/">{site.name}</a>
+  <nav aria-label="Main">
+    {links.map(({ text, href }) => <a href={href} aria-current={ariaCurrent(href, Astro.url)}>{text}</a>)}
+    <LampCord />
+  </nav>
+</header>
+
+<style>
+  header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  a {
+    margin-top: 22px;
+  }
+  .name {
+    /* On the narrowest phones the name wraps instead of running into the nav. */
+    min-width: min-content;
+    line-height: 1.2;
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .name:hover {
+    text-decoration-color: transparent;
+  }
+  nav {
+    display: flex;
+    align-items: flex-start;
+    gap: 28px;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  @media (max-width: 760px) {
+    header {
+      gap: 12px;
+    }
+    nav {
+      gap: 12px;
+    }
+    .name {
+      font-size: 18px;
+    }
+  }
+  @media (max-width: 400px) {
+    header {
+      gap: 8px;
+    }
+    nav {
+      gap: 6px;
+      font-size: 14px;
+    }
+    .name {
+      font-size: 16px;
+    }
+  }
+</style>

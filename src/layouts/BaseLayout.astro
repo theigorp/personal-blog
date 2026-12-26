@@ -1,4 +1,15 @@
 ---
+import "@fontsource-variable/literata/opsz.css";
+import "@fontsource-variable/literata/opsz-italic.css";
+import "@fontsource-variable/schibsted-grotesk/index.css";
+import "@fontsource/nanum-pen-script/latin-400.css";
+import "@fontsource-variable/jetbrains-mono/index.css";
+import "../styles/global.css";
+import serifFont from "@fontsource-variable/literata/files/literata-latin-opsz-normal.woff2?url";
+import sansFont from "@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import ThemeScript from "../components/ThemeScript.astro";
 import { site } from "../lib/site";
 
 interface Props {
@@ -15,24 +26,18 @@ const pageTitle = title ? `${title} — ${site.name}` : site.title;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <ThemeScript />
     <link rel="icon" href="/favicon.ico" />
+    {[serifFont, sansFont].map((font) => <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />)}
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     {site.remarkboxOwnerKey && <meta name="remarkbox-verify" content={site.remarkboxOwnerKey} />}
   </head>
   <body>
-    <header>
-      <a href="/">{site.name}</a>
-      <nav>
-        <a href="/writing/">Writing</a>
-      </nav>
-    </header>
+    <Header />
     <main>
       <slot />
     </main>
-    <footer>
-      <a href={site.links.linkedin}>LinkedIn</a>
-      <a href={site.links.github}>GitHub</a>
-    </footer>
+    <Footer />
   </body>
 </html>

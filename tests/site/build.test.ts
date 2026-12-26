@@ -1,3 +1,5 @@
+import { writeFile } from "node:fs/promises";
+import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createSite, type TestSite } from "./build-site";
 
@@ -46,12 +48,48 @@ describe.concurrent("a production build with published Articles and a draft", ()
     expect(html).not.toContain("<footer");
   });
 
+  it("has the same footer on every page except the 500 page", async () => {
+    const pages = (await site.files()).filter((file) => file.endsWith(".html") && file !== "500.html");
+    expect(pages).toContain("404.html");
+    for (const page of pages) {
+      const footer = (await site.read(page)).match(/<footer[\s\S]*<\/footer>/)?.[0] ?? "";
+      expect(footer, page).toContain(`© ${new Date().getFullYear()} Igor Pavkovic`);
+      const links = [...footer.matchAll(/<a[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(([, href, text]) => [text, href]);
+      expect(links, page).toEqual([
+        ["LinkedIn", "https://www.linkedin.com/in/theigorp"],
+        ["GitHub", "https://github.com/theigorp"],
+        ["CV", "/about#cv"],
+        ["Privacy", "/privacy"],
+        ["RSS", "/rss.xml"],
+      ]);
+    }
+  });
+
   it("leaves the draft out of every file", async () => {
     for (const file of await site.files()) {
       expect(file).not.toContain("draft-only");
       expect(await site.read(file), file).not.toMatch(/unfinished|Not ready yet|Secret/i);
     }
   });
+});
+
+it("marks only the link to the page itself as current", async () => {
+  const site = await createSite({ articles: "fixtures" });
+  try {
+    // Stand-ins, so this doesn't depend on which pages exist or what they contain.
+    const page = '---\nimport BaseLayout from "../layouts/BaseLayout.astro";\n---\n\n<BaseLayout />\n';
+    for (const name of ["about", "privacy"]) await writeFile(join(site.root, `src/pages/${name}.astro`), page);
+    await site.build();
+    const current = async (file: string) =>
+      [...(await site.read(file)).matchAll(/<a[^>]*aria-current="page"[^>]*>([^<]+)</g)].map(([, text]) => text);
+    expect(await current("writing/index.html")).toEqual(["Writing"]);
+    expect(await current("about.html")).toEqual(["About"]);
+    expect(await current("privacy.html")).toEqual(["Privacy"]);
+    expect(await current("writing/spring.html")).toEqual([]);
+    expect(await current("index.html")).toEqual([]);
+  } finally {
+    await site.remove();
+  }
 });
 
 describe.concurrent("a production build with no published Articles", () => {
